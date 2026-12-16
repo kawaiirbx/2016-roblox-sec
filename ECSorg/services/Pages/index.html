@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Catalog</title>
+  </head>
+  <body>
+    <p><a href="catalog.html">Open Catalog</a></p>
+    <script>
+      const pageForPort = {
+        "8000": "catalog.html",
+        "8001": "robux.html",
+        "8002": "develop.html",
+        "8003": "promotions.html",
+        "8004": "membership.html",
+      };
+      const forwardedPort = window.location.hostname.match(/(?:^|[-.])(800[0-4])(?=[-.]|$)/)?.[1];
+      const port = window.location.port || forwardedPort;
+      window.location.replace(pageForPort[port] || "catalog.html");
+    </script>
+  </body>
+</html>

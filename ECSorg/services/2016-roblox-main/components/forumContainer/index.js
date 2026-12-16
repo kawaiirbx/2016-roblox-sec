@@ -7,42 +7,42 @@ const useStyles = createUseStyles({
   forumContainer: {
     minWidth: '900px',
     '& button:not(:disabled)': {
-      background: '#e8a9c2',
-      border: '1px solid #d88daa',
+      background: 'var(--roktane-accent-light)',
+      border: '1px solid var(--roktane-accent)',
       color: '#1e1e1f',
       '&:hover': {
-        background: '#de91ae',
-        borderColor: '#ca7b99',
+        background: 'var(--roktane-accent)',
+        borderColor: 'var(--roktane-accent)',
       },
     },
     '& button:focus, & button:focus-visible': {
-      outline: '2px solid #e8a9c2',
+      outline: '2px solid var(--roktane-accent-light)',
       outlineOffset: '1px',
-      boxShadow: '0 0 0 3px rgba(232, 169, 194, 0.35)',
+      boxShadow: '0 0 0 3px var(--roktane-focus-shadow)',
     },
     '& button:active': {
-      background: '#e8a9c2',
-      borderColor: '#d88daa',
+      background: 'var(--roktane-accent-light)',
+      borderColor: 'var(--roktane-accent)',
       color: '#1e1e1f',
     },
     '& a:focus-visible': {
-      outline: '2px solid #e8a9c2',
+      outline: '2px solid var(--roktane-accent-light)',
       outlineOffset: '1px',
     },
     '& a:active': {
-      color: '#d88daa',
+      color: 'var(--roktane-text)',
     },
     '& input:focus, & textarea:focus': {
-      outline: '2px solid #e8a9c2',
+      outline: '2px solid var(--roktane-accent-light)',
       outlineOffset: '1px',
-      borderColor: '#d88daa',
-      boxShadow: '0 0 0 3px rgba(232, 169, 194, 0.35)',
+      borderColor: 'var(--roktane-accent)',
+      boxShadow: '0 0 0 3px var(--roktane-focus-shadow)',
     },
     '& select:focus': {
-      outline: '2px solid #e8a9c2',
+      outline: '2px solid var(--roktane-accent-light)',
       outlineOffset: '1px',
-      borderColor: '#d88daa',
-      boxShadow: '0 0 0 3px rgba(232, 169, 194, 0.35)',
+      borderColor: 'var(--roktane-accent)',
+      boxShadow: '0 0 0 3px var(--roktane-focus-shadow)',
     },
   },
 });

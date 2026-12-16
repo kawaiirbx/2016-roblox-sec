@@ -13,7 +13,7 @@ const useNavSideBarStyles = createUseStyles({
   },
   card: {
     width: '175px',
-    background: '#f7c8dc',
+    background: 'var(--roktane-accent-light)',
     height: '100vh',
     paddingLeft: '10px',
     paddingRight: '10px',
@@ -23,27 +23,24 @@ const useNavSideBarStyles = createUseStyles({
     paddingTop: '8px',
     paddingBottom: '5px',
     marginBottom: 0,
-    color: '#1e1e1f',
+    color: 'var(--roktane-text)',
   },
   divider: {
-    borderBottom: '2px solid #e8a9c2',
+    borderBottom: '2px solid var(--roktane-accent)',
     height: '2px',
     width: '100%',
   },
   upgradeNowButton: {
     marginTop: '10px',
-    background: '#e8a9c2',
+    background: 'var(--roktane-accent-dark)',
     fontSize: '15px',
-    fontWeight: 500,
+    fontWeight: 600,
     width: '100%',
     paddingTop: '8px',
     paddingBottom: '8px',
     textAlign: 'center',
-    color: '#1e1e1f',
+    color: '#ffffff',
     borderRadius: '4px',
-    '&:hover': {
-      background: '#de91ae',
-    },
   },
 });
 

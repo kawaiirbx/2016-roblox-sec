@@ -45,7 +45,7 @@ const PlayButton = props => {
       window.location.href = '/RobloxApp/Play?placeId=' + props.placeId;
     }else{
       // TODO: Roblox URI handling here (is this even possible?)
-      alert('Support for joining SAKURA games. on your browser is not implemented. You will have to download the SAKURA Launcher to play this game.');
+      alert('Support for joining Roktane games in your browser is not implemented. You will have to download the Roktane Launcher to play this game.');
       window.location.href = '' + props.placeId + '/--';
     }
   }

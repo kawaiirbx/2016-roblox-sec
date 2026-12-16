@@ -17,9 +17,10 @@ import BcOverlay from "../bcOverlay";
 
 const useStyles = createUseStyles({
   forumHeader: {
-    background: '#e8a9c2',
-    '& a': {
-      color: '#1e1e1f',
+    background: 'var(--roktane-accent-light)',
+    color: 'var(--roktane-text)',
+    '& a, & .text-white': {
+      color: 'var(--roktane-text)!important',
     },
   },
   avatarHead: {

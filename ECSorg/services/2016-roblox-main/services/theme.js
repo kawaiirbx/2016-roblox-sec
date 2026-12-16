@@ -1,8 +1,8 @@
 const themeType = {
-  obc2016: 'obc2016',
-  light: 'light',
-  default: 'light',
+  red: 'red',
+  blue: 'blue',
 }
+const defaultTheme = themeType.blue
 
 const isLocalStorageAvailable = (() => {
   // @ts-ignore
@@ -13,16 +13,18 @@ const isLocalStorageAvailable = (() => {
 })()
 
 const getTheme = () => {
-  if (!isLocalStorageAvailable) return themeType.default;
+  if (!isLocalStorageAvailable) return defaultTheme;
 
-  let value = localStorage.getItem('rbx_theme_v1');
-  // validate
-  if (typeof value !== 'string' || !Object.getOwnPropertyNames(themeType).includes(value)) return themeType.default;
-  return themeType[value];
+  const value = localStorage.getItem('rbx_theme_v1');
+  if (typeof value !== 'string' || !Object.values(themeType).includes(value)) {
+    localStorage.setItem('rbx_theme_v1', defaultTheme);
+    return defaultTheme;
+  }
+  return value;
 }
 
 const setTheme = (themeString) => {
-  if (!isLocalStorageAvailable) return;
+  if (!isLocalStorageAvailable || !Object.values(themeType).includes(themeString)) return;
   localStorage.setItem('rbx_theme_v1', themeString)
 }
 

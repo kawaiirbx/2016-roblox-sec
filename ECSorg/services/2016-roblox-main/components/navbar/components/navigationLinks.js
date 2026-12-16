@@ -9,7 +9,7 @@ const useStyles = createUseStyles({
     paddingLeft: '0',
   },
   linkEntry: {
-    color: '#51283b',
+    color: 'var(--roktane-text)',
     fontWeight: 400,
     marginBottom: 0,
     paddingBottom: 0,
@@ -20,8 +20,8 @@ const useStyles = createUseStyles({
     padding: '4px 8px',
     transition: 'none',
     '&:hover': {
-      color: '#51283b',
-      background: 'rgba(25,25,25,0.1)',
+      color: 'var(--roktane-text)',
+      background: 'var(--roktane-accent-light)',
       cursor: 'pointer',
       borderRadius: '4px',
       transition: 'none',

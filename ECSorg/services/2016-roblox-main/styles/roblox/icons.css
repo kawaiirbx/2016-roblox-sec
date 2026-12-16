@@ -115,7 +115,7 @@ a:hover .icon-nav-search {
 }
 
 .hover-icon-nav-home:hover {
-	color: #02b757;
+	color: var(--roktane-accent);
 }
 
 .icon-nav-home:hover {
@@ -192,7 +192,7 @@ a:hover .icon-nav-charactercustomizer {
 }
 
 .hover-icon-nav-inventory:hover {
-	color: #02b757;
+	color: var(--roktane-accent);
 }
 
 .icon-nav-inventory:hover {

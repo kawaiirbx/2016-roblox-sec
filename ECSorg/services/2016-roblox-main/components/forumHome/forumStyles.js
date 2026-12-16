@@ -5,7 +5,7 @@ const useForumStyles = createUseStyles({
 
   },
   headerRow: {
-    background: '#e8a9c2',
+    background: 'var(--roktane-accent-light)',
     '& th': {
       fontSize: '1.25rem',
       color: '#1e1e1f',

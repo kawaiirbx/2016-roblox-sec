@@ -67,17 +67,17 @@ const useStyles = createUseStyles({
   ratioContainer: {
     display: 'inline-block',
   },
-  solidGreen: {
+  solidBlue: {
     background: '#757575',
   },
   solidRed: {
     background: '#c3c3c3',
   },
-  solidGreenColor: {
-    background: '#02b757',
+  solidBlueColor: {
+    background: '#2563eb',
   },
   solidRedColor: {
-    background: '#E27676',
+    background: '#dc2626',
   },
 });
 
@@ -113,19 +113,19 @@ const SmallGameCard = props => {
   if (isNaN(likePercent) || likePercent < 0) {
     likePercent = 0;
   }
-  let numSolidGreen = Math.trunc(likePercent * 5);
-  let numSolidRed = Math.max(0, 5 - numSolidGreen);
+  let numSolidBlue = Math.trunc(likePercent * 5);
+  let numSolidRed = Math.max(0, 5 - numSolidBlue);
   const squares = [];
-  for (let i = 0; i < numSolidGreen; i++) {
+  for (let i = 0; i < numSolidBlue; i++) {
     squares.push({
-      solidGreen: true,
+      solidBlue: true,
     });
   }
-  if (numSolidGreen !== likePercent * 5) {
-    let remainder = (likePercent * 5) - numSolidGreen;
+  if (numSolidBlue !== likePercent * 5) {
+    let remainder = (likePercent * 5) - numSolidBlue;
     numSolidRed--;
     squares.push({
-      percentGreen: remainder,
+      percentBlue: remainder,
     });
   }
   for (let i = 0; i < numSolidRed; i++) {
@@ -157,20 +157,20 @@ const SmallGameCard = props => {
 
   const Voting = (props) => {
     const {color} = props;
-    const sGreen = color ? s.solidGreenColor : s.solidGreen;
+    const sBlue = color ? s.solidBlueColor : s.solidBlue;
     const sRed = color ? s.solidRedColor : s.solidRed;
 
     return <div className={s.ratioContainer + ' '}>
       {squares.map((v, i) => {
-        if (v.percentGreen) {
-          const widthGreen = boxWidth * v.percentGreen;
-          const widthRed = boxWidth - widthGreen;
+        if (v.percentBlue) {
+          const widthBlue = boxWidth * v.percentBlue;
+          const widthRed = boxWidth - widthBlue;
           return <div key={i} className={s.radioBoxPartContainer}>
-            <div className={s.ratioBoxPart + ' ' + sGreen} style={{width: widthGreen}} />
+            <div className={s.ratioBoxPart + ' ' + sBlue} style={{width: widthBlue}} />
             <div className={s.ratioBoxPart + ' ' + sRed} style={{width: widthRed}} />
           </div>
         }
-        return <div key={i} className={s.ratioBox + ' ' + (v.solidGreen ? sGreen : v.solidRed ? sRed : '')} style={{width: boxWidth}} />
+        return <div key={i} className={s.ratioBox + ' ' + (v.solidBlue ? sBlue : v.solidRed ? sRed : '')} style={{width: boxWidth}} />
       })}
     </div>
   }

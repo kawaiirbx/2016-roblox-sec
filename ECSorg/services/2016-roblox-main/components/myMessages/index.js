@@ -28,7 +28,7 @@ const MyMessages = props => {
           {
             store.highlightedMessage ? <LargeMessage {...store.highlightedMessage}/> :
 
-              <OldVerticalTabs pink onChange={(v) => {
+              <OldVerticalTabs onChange={(v) => {
                 setTab(v.name);
               }} default={tab} options={[
                 {

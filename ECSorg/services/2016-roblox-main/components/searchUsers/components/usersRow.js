@@ -12,10 +12,10 @@ const useStyles = createUseStyles({
     color: '#494949',
   },
   onlineStatus: {
-    color: '#00bf00',
+    color: 'var(--roktane-accent)',
   },
   offlineStatus: {
-    color: 'red',
+    color: '#757575',
   },
   status: {
     fontSize: '80px',

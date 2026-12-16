@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Buy ROBUX™</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600" rel="stylesheet">
+    <style>
+:root {
+  color-scheme: light;
+  font-family: "Source Sans Pro", Helvetica, Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #393b3d;
+  background: #e5e5e5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: #e5e5e5;
+}
+
+.robux-page {
+  width: min(100% - 24px, 970px);
+  margin: 0 auto;
+  padding: 18px 0 32px;
+}
+
+.page-title {
+  margin: 0 0 10px;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.page-title sup {
+  position: relative;
+  top: -.1em;
+  margin-left: 1px;
+  font-size: .58em;
+  vertical-align: baseline;
+}
+
+.robux-content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.promo-card {
+  position: relative;
+  flex: 0 0 300px;
+  height: 333px;
+  padding: 15px;
+  overflow: hidden;
+  border-top-left-radius: 30px;
+  border-bottom-right-radius: 30px;
+  background: #191919 url("assets/robux-linework.png") no-repeat left top / 300px auto;
+}
+
+.promo-badge {
+  position: absolute;
+  top: 21px;
+  left: 21px;
+  width: 84px;
+  height: 84px;
+  filter: brightness(0) invert(1);
+}
+
+.promo-character {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  width: 180px;
+  height: 255px;
+  object-fit: contain;
+}
+
+.promo-copy {
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+  left: 15px;
+  margin: 0;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.product-list {
+  flex: 0 1 65%;
+  min-width: 0;
+}
+
+.product-section + .product-section {
+  margin-top: 20px;
+}
+
+.section-title {
+  margin: 0 0 3px;
+  font-size: 23px;
+  font-weight: 300;
+  line-height: 1.15;
+}
+
+.product-card {
+  height: 91px;
+  margin: 0 0 16px;
+  padding: 14px 15px 10px 18px;
+  background: #fff;
+  box-shadow: 0 0 5px #bdbdbd;
+}
+
+.purchase-main {
+  display: flex;
+  height: 38px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.robux-amount {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  color: #02b757;
+  font-size: 34px;
+  font-weight: 300;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.robux-icon {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+}
+
+.purchase-details {
+  flex: 0 0 240px;
+  width: 240px;
+}
+
+.buy-button {
+  display: flex;
+  width: 100%;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #02b757;
+  border-radius: 3px;
+  background: #02b757;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.bonus-copy {
+  margin: 6px 0 0;
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.15;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.bonus-copy a {
+  color: #00a2ff;
+  text-decoration: none;
+}
+
+.price-wrap {
+  position: relative;
+}
+
+.discount-badge {
+  position: absolute;
+  top: -5px;
+  left: -16px;
+  display: flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  background: url("assets/robux-discount.png") no-repeat center / 48px 48px;
+  color: #fff;
+  font-size: 10px;
+  line-height: 1;
+  text-align: center;
+}
+
+.discount-badge strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 991px) {
+  .promo-card {
+    display: none;
+  }
+
+  .product-list {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .robux-page {
+    width: calc(100% - 24px);
+  }
+
+  .product-card {
+    height: auto;
+    min-height: 91px;
+    padding: 12px;
+  }
+
+  .robux-amount {
+    gap: 5px;
+    font-size: clamp(23px, 7vw, 32px);
+  }
+
+  .robux-icon {
+    flex-basis: 26px;
+    width: 26px;
+    height: 26px;
+  }
+
+  .purchase-details {
+    flex-basis: 42%;
+    width: 42%;
+  }
+
+  .buy-button {
+    height: 36px;
+    font-size: 15px;
+  }
+
+  .bonus-copy {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .product-card {
+    padding: 10px 8px;
+  }
+
+  .purchase-details {
+    flex-basis: 45%;
+    width: 45%;
+  }
+
+  .bonus-copy {
+    white-space: normal;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <main class="robux-page">
+      <h1 class="page-title">Buy ROBUX<sup>™</sup></h1>
+      <div class="robux-content">
+        <aside class="promo-card" aria-label="Robux information">
+          <img class="promo-badge" src="assets/robux-icon.png" alt="">
+          <img class="promo-character" src="assets/robux-richman.png" alt="">
+          <p class="promo-copy">Get ROBUX to purchase upgrades for your avatar or to buy special abilities in games.</p>
+        </aside>
+        <div class="product-list">
+          <section class="product-section" aria-labelledby="starter-kit">
+            <h2 class="section-title" id="starter-kit">Starter Kit</h2>
+            <article class="product-card"><div class="purchase-main"><div class="robux-amount"><img class="robux-icon" src="assets/robux-icon.png" alt="">400</div><div class="purchase-details"><a class="buy-button" href="#">Buy for $4.95</a><p class="bonus-copy">Want to get 50 Bonus ROBUX? <a href="#">Join Builders Club</a></p></div></div></article>
+            <article class="product-card"><div class="purchase-main"><div class="robux-amount"><img class="robux-icon" src="assets/robux-icon.png" alt="">800</div><div class="purchase-details"><a class="buy-button" href="#">Buy for $9.95</a><p class="bonus-copy">Want to get 200 Bonus ROBUX? <a href="#">Join Builders Club</a></p></div></div></article>
+            <article class="product-card"><div class="purchase-main"><div class="robux-amount"><img class="robux-icon" src="assets/robux-icon.png" alt="">2,000</div><div class="purchase-details"><a class="buy-button" href="#">Buy for $24.95</a><p class="bonus-copy">Want to get 750 Bonus ROBUX? <a href="#">Join Builders Club</a></p></div></div></article>
+          </section>
+          <section class="product-section" aria-labelledby="super-value">
+            <h2 class="section-title" id="super-value">Super Value</h2>
+            <article class="product-card"><div class="purchase-main"><div class="robux-amount"><img class="robux-icon" src="assets/robux-icon.png" alt="">4,500</div><div class="purchase-details"><div class="price-wrap"><a class="buy-button" href="#">Buy for $49.95</a><span class="discount-badge"><span><strong>10</strong>%<br>more</span></span></div><p class="bonus-copy">Want to get 1,500 Bonus ROBUX? <a href="#">Join Builders Club</a></p></div></div></article>
+            <article class="product-card"><div class="purchase-main"><div class="robux-amount"><img class="robux-icon" src="assets/robux-icon.png" alt="">10,000</div><div class="purchase-details"><div class="price-wrap"><a class="buy-button" href="#">Buy for $99.95</a><span class="discount-badge"><span><strong>19</strong>%<br>more</span></span></div><p class="bonus-copy">Want to get 5,000 Bonus ROBUX? <a href="#">Join Builders Club</a></p></div></div></article>
+            <article class="product-card"><div class="purchase-main"><div class="robux-amount"><img class="robux-icon" src="assets/robux-icon.png" alt="">22,500</div><div class="purchase-details"><div class="price-wrap"><a class="buy-button" href="#">Buy for $199.95</a><span class="discount-badge"><span><strong>29</strong>%<br>more</span></span></div><p class="bonus-copy">Want to get 12,500 Bonus ROBUX? <a href="#">Join Builders Club</a></p></div></div></article>
+          </section>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
