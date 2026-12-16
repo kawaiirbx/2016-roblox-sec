@@ -103,6 +103,15 @@ public class GiveUserRobuxRequest
     public long robux { get; set; }
 }
 
+public class CreatePromoCodeRequest
+{
+    public string? code { get; set; }
+    public bool generateRandom { get; set; }
+    public string rewardType { get; set; } = string.Empty;
+    public long amount { get; set; }
+    public long? assetId { get; set; }
+}
+
 public class RemoveItemRequest
 {
     public long userId { get; set; }

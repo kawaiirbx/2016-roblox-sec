@@ -7,6 +7,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
 using System.Globalization;
+using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using Dapper;
@@ -1699,6 +1700,80 @@ Thank you for your understanding,
         {
             id = threadId,
         });
+    }
+
+    [HttpGet("promocodes"), StaffFilter(Access.ManagePromocodes)]
+    public async Task<IEnumerable<dynamic>> GetPromoCodes()
+    {
+        return await db.QueryAsync(
+            "SELECT p.id, p.code, p.reward_type as \"rewardType\", p.amount, p.asset_id as \"assetId\", p.created_at as \"createdAt\", COUNT(r.id) as \"redemptionCount\" FROM promo_code p LEFT JOIN promo_code_redemption r ON r.promo_code_id = p.id GROUP BY p.id ORDER BY p.id DESC LIMIT 200");
+    }
+
+    [HttpPost("promocodes"), StaffFilter(Access.ManagePromocodes)]
+    public async Task<dynamic> CreatePromoCode([Required, FromBody] CreatePromoCodeRequest request)
+    {
+        var rewardType = request.rewardType.Trim().ToLowerInvariant();
+        if (rewardType is not ("robux" or "tickets" or "asset"))
+            throw new StaffException("Choose a Robux, Tix, or Hat reward.");
+
+        if (rewardType is "robux" or "tickets")
+        {
+            if (request.amount is <= 0 or > 10000000)
+                throw new StaffException("Currency rewards must be between 1 and 10M.");
+            if (request.assetId != null)
+                throw new StaffException("Currency rewards cannot include an asset ID.");
+        }
+        else
+        {
+            if (request.assetId is null or <= 0 || request.amount != 0)
+                throw new StaffException("Enter a valid hat asset ID.");
+            var approvedHat = await db.ExecuteScalarAsync<long?>(
+                "SELECT id FROM asset WHERE id = :asset_id AND asset_type = :asset_type AND moderation_status = :moderation_status",
+                new
+                {
+                    asset_id = request.assetId.Value,
+                    asset_type = Roblox.Models.Assets.Type.Hat,
+                    moderation_status = ModerationStatus.ReviewApproved,
+                });
+            if (approvedHat == null)
+                throw new StaffException("That asset ID is not an approved hat.");
+        }
+
+        var code = request.generateRandom
+            ? null
+            : request.code?.Trim().ToUpperInvariant();
+        if (!request.generateRandom &&
+            (string.IsNullOrEmpty(code) || !Regex.IsMatch(code, "^[A-Z0-9_-]{3,32}$")))
+            throw new StaffException("Codes must be 3-32 letters, numbers, dashes, or underscores.");
+
+        const string alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        for (var attempt = 0; attempt < (request.generateRandom ? 5 : 1); attempt++)
+        {
+            if (request.generateRandom)
+            {
+                code = new string(Enumerable.Range(0, 10)
+                    .Select(_ => alphabet[RandomNumberGenerator.GetInt32(alphabet.Length)])
+                    .ToArray());
+            }
+
+            var id = await db.ExecuteScalarAsync<long?>(
+                "INSERT INTO promo_code (code, reward_type, amount, asset_id, created_by) VALUES (:code, :reward_type, :amount, :asset_id, :created_by) ON CONFLICT (code) DO NOTHING RETURNING id",
+                new
+                {
+                    code,
+                    reward_type = rewardType,
+                    amount = rewardType == "asset" ? (long?)null : request.amount,
+                    asset_id = rewardType == "asset" ? request.assetId : null,
+                    created_by = userSession.userId,
+                });
+            if (id != null)
+                return new { id, code };
+
+            if (!request.generateRandom)
+                throw new StaffException("That code already exists.");
+        }
+
+        throw new StaffException("Could not generate a unique code. Please try again.");
     }
 
     [HttpPost("lottery/run"), StaffFilter(Access.RunLottery)]
