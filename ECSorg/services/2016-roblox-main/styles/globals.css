@@ -6,34 +6,6 @@ body {
 	font-size: 14px;
 	min-height: 100vh;
 }
-
-body {
-	--roktane-accent-light: #dbeafe;
-	--roktane-accent: #2563eb;
-	--roktane-accent-dark: #1e40af;
-	--roktane-text: #1e3a8a;
-	--roktane-accent-contrast: #ffffff;
-	--roktane-focus-shadow: rgba(37, 99, 235, 0.35);
-}
-
-body[data-roktane-theme='red'] {
-	--roktane-accent-light: #fee2e2;
-	--roktane-accent: #dc2626;
-	--roktane-accent-dark: #991b1b;
-	--roktane-text: #7f1d1d;
-	--roktane-accent-contrast: #ffffff;
-	--roktane-focus-shadow: rgba(220, 38, 38, 0.35);
-}
-
-body[data-roktane-theme='blue'] {
-	--roktane-accent-light: #dbeafe;
-	--roktane-accent: #2563eb;
-	--roktane-accent-dark: #1e40af;
-	--roktane-text: #1e3a8a;
-	--roktane-accent-contrast: #ffffff;
-	--roktane-focus-shadow: rgba(37, 99, 235, 0.35);
-}
-
 div#__next > div > div.container {
 	min-height: 100vh;
 }

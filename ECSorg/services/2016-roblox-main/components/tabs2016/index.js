@@ -11,13 +11,21 @@ const useTabEntryStyles = createUseStyles({
     paddingTop: '8px',
     cursor: 'pointer',
   },
-  entryThemed: {
+  entryPink: {
     '&:hover': {
-      boxShadow: '0 -4px 0 0 var(--roktane-accent) inset',
+      boxShadow: '0 -4px 0 0 #e8a9c2 inset',
     },
   },
-  entryActiveThemed: {
-    boxShadow: '0 -4px 0 0 var(--roktane-accent) inset',
+  entryActive: {
+    boxShadow: '0 -4px 0 0 #e8a9c2 inset',
+  },
+  entryDefault: {
+    '&:hover': {
+      boxShadow: '0 -4px 0 0 #00a2ff inset',
+    },
+  },
+  entryActiveDefault: {
+    boxShadow: '0 -4px 0 0 #00a2ff inset',
   },
 });
 
@@ -25,9 +33,9 @@ const TabEntry = (props) => {
   const s = useTabEntryStyles();
 
   const activeClass = props.tab === props.children
-    ? s.entryActiveThemed
+    ? (props.pink ? s.entryActive : s.entryActiveDefault)
     : '';
-  return <p className={s.entry + ' ' + s.entryThemed + ' ' + activeClass} onClick={() => {
+  return <p className={s.entry + ' ' + (props.pink ? s.entryPink : s.entryDefault) + ' ' + activeClass} onClick={() => {
     props.setTab(props.children);
   }}>{props.children}</p>
 }
@@ -51,7 +59,7 @@ const Tabs2016 = props => {
           {
             props.options.map(v => {
               return <div className='col ps-0 pe-0' key={v}>
-                <TabEntry tab={tab} setTab={() => {
+                <TabEntry tab={tab} pink={props.pink} setTab={() => {
                   props.onChange(v);
                   setTab(v);
                 }}>{v}</TabEntry>

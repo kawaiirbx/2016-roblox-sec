@@ -12,10 +12,9 @@ import Search from "./components/search";
 
 const useNavBarStyles = createUseStyles({
   navbar: {
-    backgroundColor: 'var(--roktane-accent-light)',
+    backgroundColor: '#f7c8dc',
     '& a.nav-link:focus, & a.nav-link:hover': {
-      color: 'var(--roktane-text)',
-      background: 'var(--roktane-accent-light)',
+      color: '#51283b',
     },
     paddingTop: '6px',
     paddingBottom: '3px',

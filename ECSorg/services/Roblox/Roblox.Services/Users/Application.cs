@@ -168,7 +168,7 @@ public class ApplicationService : ServiceBase, IService
             var word = verificationWords[random.Next(verificationWords.Count)];
             phrases.Add(word);
         }
-        return "roktane " + string.Join(" ", phrases);
+        return "ecosim " + string.Join(" ", phrases);
     }
     
     public bool IsThreadSafe()

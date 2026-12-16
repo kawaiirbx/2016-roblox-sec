@@ -12,7 +12,7 @@ const useStyles = createUseStyles({
     border: '1px solid #c3c3c3',
   },
   messageCheckbox: {
-    accentColor: 'var(--roktane-accent-light)',
+    accentColor: '#e8a9c2',
   },
   buttonWrapper: {
     marginTop: '3px',
@@ -93,7 +93,7 @@ const MessageRow = props => {
             }}></input>
           </div>
           <div className={s.buttonWrapper + ' ms-1 ' + s.buttonArchive}>
-            <ActionButton disabled={store.checked.length === 0} label={archiveOrUnarchive} className={buttonStyles.themeButton + ' ' + s.button} onClick={(e) => {
+            <ActionButton disabled={store.checked.length === 0} label={archiveOrUnarchive} className={buttonStyles.pinkButton + ' ' + s.button} onClick={(e) => {
               toggleArchiveStatus({
                 messageIds: store.checked.map(v => v.id),
                 isArchived: archiveOrUnarchive === 'Archive',
@@ -104,10 +104,10 @@ const MessageRow = props => {
             }}></ActionButton>
           </div>
           <div className={s.buttonWrapper + ' ms-1 ' + s.buttonMarkRead}>
-            <ActionButton disabled={store.checked.length === 0} label='Mark as Read' className={buttonStyles.themeButton + ' ' + s.button} onClick={toggleReadStatusClick(true)}></ActionButton>
+            <ActionButton disabled={store.checked.length === 0} label='Mark as Read' className={buttonStyles.pinkButton + ' ' + s.button} onClick={toggleReadStatusClick(true)}></ActionButton>
           </div>
           <div className={s.buttonWrapper + ' ms-1 ' + s.buttonMarkUnread}>
-            <ActionButton disabled={store.checked.length === 0} label='Mark as Unread' className={buttonStyles.themeButton + ' ' + s.button} onClick={toggleReadStatusClick(false)}></ActionButton>
+            <ActionButton disabled={store.checked.length === 0} label='Mark as Unread' className={buttonStyles.pinkButton + ' ' + s.button} onClick={toggleReadStatusClick(false)}></ActionButton>
           </div>
         </>
       }

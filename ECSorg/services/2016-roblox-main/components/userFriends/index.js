@@ -186,7 +186,7 @@ const UserFriends = props => {
     </div>
     <div className='row mt-4'>
       <div className='col-12'>
-        <Tabs2016 options={options} onChange={e => {
+        <Tabs2016 pink options={options} onChange={e => {
           setTab(e);
           setFollowCount(null);
           setFollowEntries(null);

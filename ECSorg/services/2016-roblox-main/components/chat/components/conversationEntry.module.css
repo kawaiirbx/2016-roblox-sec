@@ -20,10 +20,10 @@
 
 .messageBoxSelf {
     width: 75%;
-    background: var(--roktane-accent-light);
+    background: rgb(24, 155, 243);
     border-radius: 3px;
     padding: 4px;
-    color: var(--roktane-text);
+    color: #fff;
     margin: 4px 4px 4px 25%;
 }
 

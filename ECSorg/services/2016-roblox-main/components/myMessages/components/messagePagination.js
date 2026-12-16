@@ -21,6 +21,7 @@ const MessagePagination = props => {
   return <div className='row'>
     <div className='col-12 col-lg-4 offset-lg-8 mt-3 mb-2'>
       <GenericPagination
+        pink
         page={currentPage}
         pageCount={pages === 0 ? 1 : pages}
         onClick={(incrementMode) => {

@@ -78,19 +78,19 @@ const PrivacySettings = props => {
         <p className={s.label}>Who can message me:</p>
         <Selector onChange={newPrivacy => {
 
-        }} options={defaultPrivacySettings}></Selector>
+        }} options={defaultPrivacySettings} pink></Selector>
 
 
         <p className={s.label + ' mt-2'}>Who can Invite me to VIP Servers:</p>
         <Selector onChange={newPrivacy => {
 
-        }} options={defaultPrivacySettings}></Selector>
+        }} options={defaultPrivacySettings} pink></Selector>
 
 
         <p className={s.label + ' mt-2'}>Who can follow me into the game:</p>
         <Selector onChange={newPrivacy => {
 
-        }} options={defaultPrivacySettings}></Selector>
+        }} options={defaultPrivacySettings} pink></Selector>
 
 
         <p className={s.label + ' mt-2'}>Who can see my inventory:</p>
@@ -99,7 +99,7 @@ const PrivacySettings = props => {
           setInventoryPrivacy({
             newPrivacy: newPrivacy.value,
           });
-        }} options={inventoryPrivacy}></Selector>
+        }} options={inventoryPrivacy} pink></Selector>
 
 
         <p className={s.label + ' mt-2'}>Who can trade with me:</p>
@@ -107,7 +107,7 @@ const PrivacySettings = props => {
           setTradePrivacy({
             newPrivacy: newPrivacy.value,
           });
-        }} options={defaultPrivacySettings}></Selector>
+        }} options={defaultPrivacySettings} pink></Selector>
 
 
         <p className={s.label + ' mt-2'}>Trade quality filter:</p>
@@ -133,7 +133,7 @@ const PrivacySettings = props => {
             name: 'High',
             value: 'High',
           }
-        ]}></Selector>
+        ]} pink></Selector>
       </div>
     </div>
   </div>

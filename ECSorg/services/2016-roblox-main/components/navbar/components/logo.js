@@ -5,7 +5,7 @@ const useLogoStyles = createUseStyles({
   imgDesktop: {
     width: '118px',
     height: '30px',
-    backgroundImage: `url(/img/roktane_logo.svg)`,
+    backgroundImage: `url(/img/roblox_logo.svg)`,
     backgroundSize: '118px 30px',
     display: 'none',
     '@media(min-width: 1301px)': {
@@ -18,7 +18,6 @@ const useLogoStyles = createUseStyles({
     height: '30px',
     display: 'block',
     backgroundSize: '30px',
-    filter: 'hue-rotate(25deg)',
     '@media(min-width: 1301px)': {
       display: 'none',
     },

@@ -51,13 +51,6 @@ const useStyles = createUseStyles({
     color: '#757575',
     marginTop: '2px',
   },
-  rapLabel: {
-    fontWeight: '600',
-    fontSize: '12px',
-    color: 'var(--roktane-accent)',
-    marginTop: '2px',
-    marginBottom: 0,
-  },
   creatorUrl: {
     color: 'rgb(25, 25, 25)',
   },
@@ -69,7 +62,7 @@ const useStyles = createUseStyles({
 
 const InventoryItemEntry = props => {
   const s = useStyles();
-  const {isLimited, isLimitedUnique, serialNumber, recentAveragePrice} = props;
+  const {isLimited, isLimitedUnique, serialNumber} = props;
 
   return <div className={'col-4 col-md-3 col-lg-2 ps-1 pe-1'}>
     <Link href={getItemUrl({name: props.name, assetId: props.id})}>
@@ -81,7 +74,6 @@ const InventoryItemEntry = props => {
           </div>
           <span className={isLimitedUnique ? "icon-limited-unique-label" : isLimited ? "icon-limited-label" : s.fakeLimitedLabel}/>
           <p className={s.itemLabel + ' text-truncate'}>{props.name}</p>
-          {(isLimited || isLimitedUnique) && <p className={s.rapLabel}>RAP: R$ {(recentAveragePrice || 0).toLocaleString()}</p>}
           <p className={s.creatorLabel + ' text-truncate'}>By <a className={s.creatorUrl} href={props.creatorType === 1 ? `/users/${props.creatorId}/profile` : `/My/Groups.aspx?gid=${props.creatorId}`}>{props.creatorName}</a> </p>
         </div>
       </a>

@@ -5,6 +5,7 @@ import MyAccountStore from "../stores/myAccountStore";
 const Tabs = props => {
   const store = MyAccountStore.useContainer();
   return <Tabs2016
+    pink
     onChange={(newTab) => {
       store.setTab(newTab);
     }}

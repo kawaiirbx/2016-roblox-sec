@@ -2,7 +2,7 @@ import { createUseStyles } from "react-jss";
 
 const useFooterStyles = createUseStyles({
   text: {
-    color: 'var(--roktane-text)',
+    color: '#B8B8B8',
     fontSize: '12px',
     fontWeight: '400',
   },
@@ -48,7 +48,7 @@ const Footer = props => {
         }
         <div className='col-12 col-lg-10 offset-lg-1'>
           <p className={`${s.text}`}>
-            This website is not affiliated, endorsed, and/or sponsored by any companies, trademarks, or copyrighted names mentioned. No copyright infringement is intended.
+            We Are Sakura
           </p>
         </div>
       </div>

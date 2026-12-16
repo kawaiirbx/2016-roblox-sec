@@ -5,12 +5,12 @@ import {createUseStyles} from "react-jss";
 
 const useStyles = createUseStyles({
   redBg: {
-    background: '#dc2626',
+    background: '#CE645B',
     width: '100%',
     height: '5px',
   },
-  blueBg: {
-    background: '#2563eb',
+  greenBg: {
+    background: '#52A846',
     height: '5px',
   },
   borderLeft: {
@@ -70,7 +70,7 @@ const Vote = props => {
   }
   if (votes !== null) {
     const total = votes.upVotes + votes.downVotes;
-    const bluePercent = Math.ceil((votes.upVotes / total) * 100);
+    const greenPercent = Math.ceil((votes.upVotes / total) * 100);
     return <div className='row mt-1'>
       <div className='col-10 offset-1 col-lg-6 offset-lg-3'>
         {feedback ? <p className='text-danger mb-0'>{feedback}</p> : null}
@@ -91,7 +91,7 @@ const Vote = props => {
           </div>
         </div>
         <div className={s.redBg + ' mt-1'}>
-          <div className={s.blueBg} style={{width: bluePercent + '%'}} />
+          <div className={s.greenBg} style={{width: greenPercent + '%'}} />
         </div>
       </div>
     </div>

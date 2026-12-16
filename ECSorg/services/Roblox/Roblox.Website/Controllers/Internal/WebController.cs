@@ -291,7 +291,6 @@ public class WebController : ControllerBase
                         {
                             PriceInRobux = c.originalPrice ?? 0,
                             SerialNumber = c.serialNumber,
-                            RecentAveragePrice = c.recentAveragePrice,
                         },
                         PrivateSeller = (object?) null,
                         Thumbnail = new { },

@@ -57,21 +57,6 @@ module.exports = {
         destination: '/My/Groups.aspx?gid=:id',
         permanent: false,
       },
-      {
-        source: '/promotions.html',
-        destination: '/promotions',
-        permanent: false,
-      },
-      {
-        source: '/promotion.shtml',
-        destination: '/promotions',
-        permanent: false,
-      },
-      {
-        source: '/robux.html',
-        destination: '/robux',
-        permanent: false,
-      },
     ]
   },
   webpack: (config, { buildId, dev, isServer, defaultLoaders, webpack }) => {

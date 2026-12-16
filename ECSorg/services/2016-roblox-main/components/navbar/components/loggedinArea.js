@@ -22,7 +22,7 @@ const useDropdownStyles = createUseStyles({
     fontSize: '16px',
     '&:hover': {
       background: '#eaeaea',
-      borderLeft: '4px solid var(--roktane-accent)',
+      borderLeft: '4px solid #0074BD',
     },
     '&:hover > a': {
       marginLeft: '-4px',
@@ -54,7 +54,7 @@ const SettingsDropdown = props => {
 
 const useLoginAreaStyles = createUseStyles({
   text: {
-    color: 'var(--roktane-text)',
+    color: '#51283b',
     fontWeight: 400,
     fontSize: '16px',
     borderBottom: 0,
@@ -65,12 +65,12 @@ const useLoginAreaStyles = createUseStyles({
     display: 'inline',
   },
   link: {
-    color: 'var(--roktane-text)',
+    color: '#51283b',
     textDecoration: 'none',
     padding: '4px 8px',
     '&:hover': {
-      color: 'var(--roktane-text)',
-      background: 'var(--roktane-accent-light)',
+      color: '#51283b',
+      background: 'rgba(25,25,25,0.1)',
       cursor: 'pointer',
       borderRadius: '4px',
     },

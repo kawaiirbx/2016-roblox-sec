@@ -5,9 +5,9 @@ const useButtonStyles = createUseStyles({
     width: '100%',
     paddingTop: '5px',
     paddingBottom: '5px',
-    background: 'var(--roktane-accent)',
+    background: 'linear-gradient(0deg, rgba(0,113,0,1) 0%, rgba(64,193,64,1) 100%)', // 40c140 #007100
     '&:hover': {
-      background: 'var(--roktane-accent-dark)',
+      background: 'linear-gradient(0deg, rgba(71,232,71,1) 0%, rgba(71,232,71,1) 100%)', // 47e847 02a101
     },
   },
   normal: {
@@ -33,23 +33,22 @@ const useButtonStyles = createUseStyles({
       background: 'linear-gradient(0deg, rgba(2,73,198,1) 0%, rgba(7,147,253,1) 100%); ',
     },
   },
-  themeButton: {
-    background: 'var(--roktane-accent-light)',
-    border: '1px solid var(--roktane-accent)',
-    color: 'var(--roktane-text)!important',
+  pinkButton: {
+    background: '#e8a9c2',
+    border: '1px solid #d88daa',
+    color: '#1e1e1f!important',
     '&:hover, &:focus-visible': {
-      background: 'var(--roktane-accent)',
-      borderColor: 'var(--roktane-accent)',
-      color: 'var(--roktane-accent-contrast)!important',
+      background: '#de91ae',
+      borderColor: '#ca7b99',
     },
     '&:focus-visible': {
-      outline: '2px solid var(--roktane-accent)',
+      outline: '2px solid #d88daa',
       outlineOffset: '1px',
-      boxShadow: '0 0 0 3px var(--roktane-focus-shadow)',
+      boxShadow: '0 0 0 3px rgba(232, 169, 194, 0.35)',
     },
     '&:active': {
-      background: 'var(--roktane-accent)',
-      borderColor: 'var(--roktane-accent)',
+      background: '#d985a4',
+      borderColor: '#ca7b99',
     },
   },
   badPurchaseRow: {

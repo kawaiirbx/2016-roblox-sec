@@ -7,7 +7,7 @@
 }
 
 .chatMenuHeader {
-    background: var(--roktane-accent-light);
+    background: #e8a9c2;
     height: 32px;
     border-top-right-radius: 4px;
     border-top-left-radius: 4px;
@@ -18,7 +18,7 @@
     padding-top: 8px;
     padding-left: 8px;
     font-weight: 700;
-    color: var(--roktane-text);
+    color: #1e1e1f;
     width: 100%;
     cursor: pointer;
 }
@@ -45,7 +45,7 @@
 .chatClose {
     width: 20px;
     text-align: right;
-    color: var(--roktane-text);
+    color: #1e1e1f;
     font-weight: 800;
     float: right;
     padding-top: 7px;

@@ -9,7 +9,7 @@ const useStyles = createUseStyles({
     paddingLeft: '0',
   },
   linkEntry: {
-    color: 'var(--roktane-text)',
+    color: '#51283b',
     fontWeight: 400,
     marginBottom: 0,
     paddingBottom: 0,
@@ -20,8 +20,8 @@ const useStyles = createUseStyles({
     padding: '4px 8px',
     transition: 'none',
     '&:hover': {
-      color: 'var(--roktane-text)',
-      background: 'var(--roktane-accent-light)',
+      color: '#51283b',
+      background: 'rgba(25,25,25,0.1)',
       cursor: 'pointer',
       borderRadius: '4px',
       transition: 'none',
@@ -63,7 +63,7 @@ const NavigationLinks = props => {
         <LinkEntry url='games'>Games</LinkEntry>
         <LinkEntry url='catalog'>Catalog</LinkEntry>
         <LinkEntry url='develop'>Develop</LinkEntry>
-        <LinkEntry url='robux'>ROBUX</LinkEntry>
+        <LinkEntry url='404' fullPageNavigation>ROBUX</LinkEntry>
       </div>
     </div>
   </div>

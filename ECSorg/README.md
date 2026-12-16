@@ -1,8 +1,8 @@
 # FYI
 I no longer work on this project. I now work on Sqarin, a new 2017 revival. You can play it here at https://www.sqarin.com. I would not recommend joining any public revivals using this code, you'd be better off hosting it yourself.
 
-# Roktane
-Roktane is a ROBLOX revival that allows you to relive Roblox 2016.
+# ECS
+Economy Simulator is a ROBLOX revival that allows you to Relive Roblox 2016.
 
 ## Run on macOS with Docker Desktop
 
@@ -32,8 +32,8 @@ To expose the site through Cloudflare Tunnel:
 The tunnel reaches only the Nginx proxy. Asset validation and thumbnail/avatar rendering continue to use their internal service URLs and are not exposed through Cloudflare. This HTTP hostname setup does not publish game-client connections or arbitrary TCP/UDP ports; public gameplay needs a separate exposure method that supports its required protocol.
 
 # CREDITS
-- floatzel - creating the original revival
-- tenshi - old co-owner of the original project, he probably helped with the game-server stuff.
+- floatzel - creating the original economy simulator
+- tenshi - old co owner of economy simulator, he probably helped with the game-server stuff.
 
 # HOW TO RUN/BUILD/COMPILE
 

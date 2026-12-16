@@ -13,17 +13,17 @@ const useStyles = createUseStyles({
     margin: '0 auto',
     display: 'block',
   },
-  buttonThemed: {
+  buttonPink: {
     '&:hover, &:focus-visible': {
-      background: 'linear-gradient(0deg, var(--roktane-accent-light) 0%, #fff 100%)',
-      borderColor: 'var(--roktane-accent)',
+      background: 'linear-gradient(0deg, #e8a9c2 0%, #fff 100%)',
+      borderColor: '#d88daa',
     },
     '&:focus-visible': {
-      outline: '2px solid var(--roktane-accent)',
+      outline: '2px solid #d88daa',
       outlineOffset: '1px',
     },
     '&:active': {
-      background: 'var(--roktane-accent-light)',
+      background: '#e8a9c2',
     },
   },
   col: {
@@ -44,7 +44,7 @@ const GenericPagination = props => {
     <div className='col-12'>
       <div className='row'>
         <div className={`${s.col} col-3`}>
-          <button className={`${s.button} ${s.buttonThemed}`} onClick={props.onClick(-1)}>◄</button>
+          <button className={`${s.button} ${props.pink ? s.buttonPink : ''}`} onClick={props.onClick(-1)}>◄</button>
         </div>
         <div className={`${s.col} col-6`}>
           <p className='mb-0 pl-2 pr-2 text-center'>
@@ -52,7 +52,7 @@ const GenericPagination = props => {
           </p>
         </div>
         <div className={`${s.col} col-3`}>
-          <button className={`${s.button} ${s.buttonThemed}`} onClick={props.onClick(1)}>►</button>
+          <button className={`${s.button} ${props.pink ? s.buttonPink : ''}`} onClick={props.onClick(1)}>►</button>
         </div>
       </div>
     </div>

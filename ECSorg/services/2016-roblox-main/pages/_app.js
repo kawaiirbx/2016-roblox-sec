@@ -12,7 +12,7 @@ import NextNProgress from "nextjs-progressbar";
 import LoginModalStore from '../stores/loginModal';
 import AuthenticationStore from '../stores/authentication';
 import NavigationStore from '../stores/navigation';
-import { getTheme } from '../services/theme';
+import { getTheme, themeType } from '../services/theme';
 import MainWrapper from '../components/mainWrapper';
 import GlobalAlert from '../components/globalAlert';
 import ThumbnailStore from "../stores/thumbnailStore";
@@ -51,11 +51,8 @@ function RobloxApp({ Component, pageProps }) {
     const el = typeof window !== 'undefined' && document.getElementsByTagName('body');
     if (el && el.length) {
       const theme = getTheme();
-      const divBackground = document.getElementById('theme-2016-enabled')
-        ? '#e3e3e3'
-        : '#fff';
+      const divBackground = theme === themeType.obc2016 ? 'url(/img/Unofficial/obc_theme_2016_bg.png) repeat-x #222224' : document.getElementById('theme-2016-enabled') ? '#e3e3e3' : '#fff';
       el[0].setAttribute('style', 'background: ' + divBackground);
-      el[0].setAttribute('data-roktane-theme', theme);
     }
   }, [pageProps]);
 
@@ -63,8 +60,8 @@ function RobloxApp({ Component, pageProps }) {
     <Head>
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin={''} />
-      <title>{pageProps.title || 'Roktane'}</title>
-      <link rel='icon' type='image/svg+xml' href='/img/roktane_icon.svg' />
+      <title>{pageProps.title || 'Sakura'}</title>
+      <link rel='icon' type="image/vnd.microsoft.icon" href='/favicon.ico' />
       <meta name='viewport' content='width=device-width, initial-scale=1' />
     </Head>
     <AuthenticationStore.Provider>

@@ -87,7 +87,7 @@ const LargeMessage = props => {
         }}/>
       </div>
       {showReplyButton && <div className={s.replyButtonWrapper}>
-        <ActionButton label='Reply' className={buttonStyles.themeButton} onClick={() => {
+        <ActionButton label='Reply' className={buttonStyles.pinkButton} onClick={() => {
           setReply(!reply);
         }}/>
       </div>
@@ -121,7 +121,7 @@ const LargeMessage = props => {
 
         </textarea>
         <div className={s.replyWrapper}>
-          <ActionButton label='Send Reply' className={buttonStyles.themeButton} onClick={() => {
+          <ActionButton label='Send Reply' className={buttonStyles.pinkButton} onClick={() => {
             setFeedback(null);
             sendMessage({
               userId: props.fromUserId,
