@@ -11,10 +11,7 @@ const UrlUtilities = (() => {
       return baseDomainParsed.hostname;
       console.log(baseDomainParsed.hostname)
     }else if (baseDomainParsed.type === ParseResultType.Reserved) {
-      if (baseDomainParsed.hostname === 'economy-simulator.org') {
-        return 'economy-simulator.org';
-      }
-      throw new Error('The only allowed reserved domain type is economy-simulator.org, got ' + baseDomainParsed.hostname);
+      return baseDomainParsed.hostname;
     } else {
       //throw new Error('Unsupported domain type: ' + baseDomainParsed.type);
     }
@@ -28,6 +25,11 @@ const UrlUtilities = (() => {
     },
   }
 })();
+
+const rewriteCookieDomain = (cookie, hostname) => {
+  if (!hostname) return cookie;
+  return cookie.replace(/(;\s*domain=)\.?roblox\.com(?=;|$)/i, `$1${hostname}`);
+};
 
 const actualHandler = async (req, res) => {
   const fullUrl = req.query.url;
@@ -65,15 +67,17 @@ const actualHandler = async (req, res) => {
       headers: requestHeaders,
       validateStatus: () => true,
     });
+    const requestHostname = typeof req.headers.host === 'string'
+      ? new URL(`http://${req.headers.host}`).hostname
+      : undefined;
     for (const item of Object.getOwnPropertyNames(result.headers)) {
       let value = result.headers[item];
       if (item === 'set-cookie') {
-        // TODO: "localhost" needs to be configurable
         if (typeof value === 'string') {
-          value = value.replace(/roblox\.com/g, 'sakurarev.cc.cd');
+          value = rewriteCookieDomain(value, requestHostname);
         } else {
           value.forEach((v, i, arr) => {
-            arr[i] = v.replace(/roblox\.com/g, 'sakurarev.cc.cd');
+            arr[i] = rewriteCookieDomain(v, requestHostname);
           });
         }
       }
@@ -113,4 +117,5 @@ export const config = {
 
 export {
   UrlUtilities,
+  rewriteCookieDomain,
 }

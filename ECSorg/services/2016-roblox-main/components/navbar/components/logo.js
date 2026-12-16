@@ -13,11 +13,10 @@ const useLogoStyles = createUseStyles({
     },
   },
   imgMobile: {
-    backgroundImage: `url(/img/logo_R.svg)`,
     width: '30px',
     height: '30px',
     display: 'block',
-    backgroundSize: '30px',
+    objectFit: 'contain',
     '@media(min-width: 1301px)': {
       display: 'none',
     },
@@ -49,7 +48,7 @@ const Logo = () => {
     }}></div>
     <div className={s.imgDesktop}></div>
     <div className={s.imgMobileWrapper}>
-      <div className={s.imgMobile}></div>
+      <img className={s.imgMobile} src='/img/logo_r.svg' alt='Kawaii' />
     </div>
   </div>
 }

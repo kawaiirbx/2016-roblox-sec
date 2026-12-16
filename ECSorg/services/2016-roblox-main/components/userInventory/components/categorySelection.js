@@ -18,7 +18,7 @@ const useStyles = createUseStyles({
   },
   selectorOptionSelected: {
     color: '#1e1e1f',
-    borderRight: '4px solid #e8a9c2',
+    borderRight: '4px solid #FD7C7C',
   },
   selectorOption: {
     cursor: 'pointer',
@@ -29,7 +29,7 @@ const useStyles = createUseStyles({
     fontSize: '18px',
     '&:hover': {
       color: '#1e1e1f',
-      borderRight: '4px solid #e8a9c2',
+      borderRight: '4px solid #FD7C7C',
     },
   },
   childSelector: {

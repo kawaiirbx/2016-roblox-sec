@@ -15,15 +15,15 @@ const useStyles = createUseStyles({
   },
   buttonPink: {
     '&:hover, &:focus-visible': {
-      background: 'linear-gradient(0deg, #e8a9c2 0%, #fff 100%)',
-      borderColor: '#d88daa',
+      background: 'linear-gradient(0deg, #FD7C7C 0%, #fff 100%)',
+      borderColor: '#FD7C7C',
     },
     '&:focus-visible': {
-      outline: '2px solid #d88daa',
+      outline: '2px solid #FD7C7C',
       outlineOffset: '1px',
     },
     '&:active': {
-      background: '#e8a9c2',
+      background: '#FD7C7C',
     },
   },
   col: {

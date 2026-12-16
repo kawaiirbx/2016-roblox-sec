@@ -1,11 +1,11 @@
 <html><!--<![endif]--><head data-machine-id="WEB565"><style type="text/css">@charset "UTF-8";[ng\:cloak],[ng-cloak],[data-ng-cloak],[x-ng-cloak],.ng-cloak,.x-ng-cloak,.ng-hide:not(.ng-hide-animate){display:none !important;}ng\:form{display:block;}.ng-animate-shim{visibility:hidden;}.ng-anchor{position:absolute;}</style>
     <!-- MachineID: WEB565 -->
-    <title>Sakura</title>
+    <title>Kawaii</title>
     <meta http-equiv="X-UA-Compatible" content="IE=edge,requiresActiveX=true">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="author" content="Roblox Corporation">
-<meta name="description" content="Roblox is the world's largest social platform for play. We help power the imaginations of people around the world.">
+<meta name="author" content="Kawaii">
+<meta name="description" content="Kawaii is a community-run Roblox revival inspired by the 2016 era. Explore games, customize your avatar, and share experiences with friends.">
 <meta name="keywords" content="free games, online games, building games, virtual worlds, free mmo, gaming cloud, physics engine">
 <meta name="apple-itunes-app" content="app-id=431946152">
 <meta name="google-site-verification" content="KjufnQUaDv5nXJogvDMey4G-Kb7ceUVxTdzcMaP9pCY">
@@ -236,8 +236,8 @@ Roblox.Endpoints.Urls = Roblox.Endpoints.Urls || {};
 
 <style type="text/css">
     .navbar-landing {
-        background-color: #f7c8dc !important;
-        border-bottom: 1px solid #e8a9c2;
+        background-color: #FD7C7C !important;
+        border-bottom: 1px solid #FD7C7C;
     }
     .navbar-landing a,
     .navbar-landing .navbar-toggle {
@@ -277,11 +277,20 @@ Roblox.Endpoints.Urls = Roblox.Endpoints.Urls || {};
     }
     .navbar-landing .navbar-brand {
         position: relative;
-        top: 6px;
         display: flex;
         align-items: center;
         height: 48px;
         padding: 0 10px;
+    }
+    @media (min-width: 768px) {
+        .navbar-landing .landing-nav-links {
+            display: flex;
+            align-items: center;
+        }
+        .navbar-landing #TopLeftNavLinks {
+            display: flex;
+            align-items: center;
+        }
     }
     .navbar-landing .navbar-brand .robloxLogo {
         width: 36px;
@@ -351,15 +360,17 @@ Roblox.Endpoints.Urls = Roblox.Endpoints.Urls || {};
                 <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#LandingNavbar">
                     Log In
                 </button>
-                <div class="navbar-brand hidden-xs">
-                    <img alt="Sakura Logo" class="robloxLogo" src="/img/logo_R.svg">
+                <div class="landing-nav-links">
+                    <div class="navbar-brand hidden-xs">
+                        <img alt="Kawaii Logo" class="robloxLogo" src="/img/logo_r.svg">
+                    </div>
+                    <ul id="TopLeftNavLinks" class="nav navbar-nav">
+                        <li id="PlayLink" class="pull-left"><a href="#RollerContainer" onclick="return scrollTo(1, '#RollerContainer');">Play</a></li>
+                        <li id="AboutLink" class="pull-left"><a href="#WhatsRobloxContainer" onclick="return scrollTo(2, '#WhatsRobloxContainer');">About</a></li>
+                        <li id="PlatformLink" class="pull-left"><a href="#RobloxDeviceText" onclick="return scrollTo(3, '#RobloxDeviceText');">Platforms</a></li>
+                        <li id="magic-line" style="left: 41px; width: 61px;"></li>
+                    </ul>
                 </div>
-                <ul id="TopLeftNavLinks" class="nav navbar-nav">
-                    <li id="PlayLink" class="pull-left"><a href="#RollerContainer" onclick="return scrollTo(1, '#RollerContainer');">Play</a></li>
-                    <li id="AboutLink" class="pull-left"><a href="#WhatsRobloxContainer" onclick="return scrollTo(2, '#WhatsRobloxContainer');">About</a></li>
-                    <li id="PlatformLink" class="pull-left"><a href="#RobloxDeviceText" onclick="return scrollTo(3, '#RobloxDeviceText');">Platforms</a></li>
-                    <li id="magic-line" style="left: 41px; width: 61px;"></li>
-                </ul>
             </div>
             
 
@@ -869,9 +880,9 @@ Roblox.Endpoints.Urls = Roblox.Endpoints.Urls || {};
 
             <div class="row whats-roblox-container" id="InnerWhatsRobloxContainer1">
                 <div id="WhatIsRobloxTextBg" class="col-sm-5 col-sm-offset-6 col-xs-8 col-xs-offset-2">
-                    <h1 class="text-center">WHAT IS SAKURA?</h1>
+                    <h1 class="text-center">WHAT IS KAWAII?</h1>
                         <p class="lead text-justify">
-                            SAKURA is the best place to Imagine with Friends™. With the largest user-generated online gaming platform, and over 15 million games created by users, SAKURA is the #1 gaming site for kids and teens (comScore). Every day, virtual explorers come to SAKURA to create adventures, play games, role play, and learn with their friends in a family-friendly, immersive, 3D environment.
+                            Kawaii is a community-run Roblox revival inspired by the 2016 era. Explore games, customize your avatar, and share experiences with friends.
                         </p>
                 </div>
             </div>
@@ -890,9 +901,9 @@ Roblox.Endpoints.Urls = Roblox.Endpoints.Urls || {};
     <section id="DeviceSection">
         <div class="row" id="RobloxDeviceText">
             <div class="col-md-6 col-md-offset-3 text-center">
-                <h2>SAKURA ON YOUR DEVICE</h2>
+                <h2>KAWAII ON YOUR DEVICE</h2>
                     <p class="lead center-block">
-                        You can access SAKURA on PC, Mac, iOS, Android, Amazon Devices, and Xbox One. SAKURA adventures are accessible from any device, so players can imagine with their friends regardless of where they are.
+                        Visit Kawaii from a supported web browser on your computer or mobile device. Availability depends on your browser and device.
                     </p>
             </div>
         </div>
@@ -973,7 +984,7 @@ Roblox.Endpoints.Urls = Roblox.Endpoints.Urls || {};
         </ul>
         <!-- NOTE: "BRAVE16 Corporation" is a healthcheck; be careful when updating! -->
         <p class="text-footer footer-note">
-            We Are SAKURA.
+            We Are KAWAII.
         </p>
     </div>
 </footer>

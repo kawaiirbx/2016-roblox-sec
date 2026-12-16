@@ -1,8 +1,8 @@
 # FYI
-I no longer work on this project. I now work on Sqarin, a new 2017 revival. You can play it here at https://www.sqarin.com. I would not recommend joining any public revivals using this code, you'd be better off hosting it yourself.
+Kawaii is intended for self-hosting. Public revivals based on this source may not be reliable, so host it yourself.
 
-# ECS
-Economy Simulator is a ROBLOX revival that allows you to Relive Roblox 2016.
+# Kawaii
+Kawaii is a Roblox revival that lets you relive Roblox in 2016.
 
 ## Run on macOS with Docker Desktop
 
@@ -14,7 +14,7 @@ cp .env.example .env
 docker compose up --build -d
 ```
 
-Open [http://roblox.localhost:8080](http://roblox.localhost:8080). On Apple silicon, enable Docker Desktop's Rosetta support for x86/amd64 containers if available. The game-server renderer is intentionally built as `linux/amd64` because its RCC dependency is a Windows executable run with 32-bit Wine; the other services use the host's native container architecture. The initial renderer build may be slow on Apple silicon.
+Open [http://roblox.localhost:8080](http://roblox.localhost:8080). Signed-in users can redeem codes at `/promotions.html`; staff with the `ManagePromocodes` permission can create and review codes at `/admin/promocodes`. On Apple silicon, enable Docker Desktop's Rosetta support for x86/amd64 containers if available. The game-server renderer is intentionally built as `linux/amd64` because its RCC dependency is a Windows executable run with 32-bit Wine; the other services use the host's native container architecture. The initial renderer build may be slow on Apple silicon.
 
 The Compose stack binds its host ports to `127.0.0.1`; you do not need to forward ports for local use. Keep the named volumes when stopping with `docker compose down`; `docker compose down -v` deletes the database and uploaded data.
 
@@ -32,8 +32,8 @@ To expose the site through Cloudflare Tunnel:
 The tunnel reaches only the Nginx proxy. Asset validation and thumbnail/avatar rendering continue to use their internal service URLs and are not exposed through Cloudflare. This HTTP hostname setup does not publish game-client connections or arbitrary TCP/UDP ports; public gameplay needs a separate exposure method that supports its required protocol.
 
 # CREDITS
-- floatzel - creating the original economy simulator
-- tenshi - old co owner of economy simulator, he probably helped with the game-server stuff.
+- floatzel - created the original source Kawaii is based on
+- tenshi - former co-owner of the original project who may have helped with the game-server work.
 
 # HOW TO RUN/BUILD/COMPILE
 
