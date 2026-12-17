@@ -216,7 +216,7 @@ public class Application : RobloxPageModel
         catch (InvalidSocialMediaUrlException)
         {
             errorMessage =
-                "Please enter a valid social media URL. Specifically, we allow Roblox profiles, YouTube channels, Twitter accounts, v3rmillion accounts, TikTok profiles, Steam accounts, and Reddit accounts.";
+                "Please enter a valid public profile URL from a supported social platform.";
             return new PageResult();
         }
         catch (AccountTooNewException)
@@ -292,7 +292,7 @@ public class Application : RobloxPageModel
             application = await services.users.GetApplicationById(applicationId);
             apps.DeleteVerificationCookie();
 
-            // Auto silent decline these apps now. There is no excuse to have a "web.roblox.com" link.
+            // Automatically decline applications with unsupported public profile links.
             // We also remove app data since people who are dumb enough to put a "web" link are likely also dumb
             // enough to put personal info (e.g. email or age).
             if (result.isUnderageUser)

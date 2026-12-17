@@ -26,11 +26,6 @@ const UrlUtilities = (() => {
   }
 })();
 
-const rewriteCookieDomain = (cookie, hostname) => {
-  if (!hostname) return cookie;
-  return cookie.replace(/(;\s*domain=)\.?roblox\.com(?=;|$)/i, `$1${hostname}`);
-};
-
 const actualHandler = async (req, res) => {
   const fullUrl = req.query.url;
   // Right now we just validate the URL. 
@@ -67,21 +62,8 @@ const actualHandler = async (req, res) => {
       headers: requestHeaders,
       validateStatus: () => true,
     });
-    const requestHostname = typeof req.headers.host === 'string'
-      ? new URL(`http://${req.headers.host}`).hostname
-      : undefined;
     for (const item of Object.getOwnPropertyNames(result.headers)) {
-      let value = result.headers[item];
-      if (item === 'set-cookie') {
-        if (typeof value === 'string') {
-          value = rewriteCookieDomain(value, requestHostname);
-        } else {
-          value.forEach((v, i, arr) => {
-            arr[i] = rewriteCookieDomain(v, requestHostname);
-          });
-        }
-      }
-      res.setHeader(item, value);
+      res.setHeader(item, result.headers[item]);
     }
     res.status(result.status);
     res.send(result.data);
@@ -117,5 +99,4 @@ export const config = {
 
 export {
   UrlUtilities,
-  rewriteCookieDomain,
 }

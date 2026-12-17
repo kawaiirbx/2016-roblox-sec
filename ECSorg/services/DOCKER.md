@@ -13,10 +13,10 @@ docker compose up --build -d
 If your `.env` is set to the public domain but you only want to run locally, override the public URLs for that command:
 
 ```sh
-FRONTEND_BASE_URL=http://roblox.localhost:8080 STUDIO_BASE_URL=http://api.roblox.localhost:8080 docker compose up --build -d
+FRONTEND_BASE_URL=http://kawaii.localhost:8080 STUDIO_BASE_URL=http://api.kawaii.localhost:8080 docker compose up --build -d
 ```
 
-In PowerShell, set `$env:FRONTEND_BASE_URL` and `$env:STUDIO_BASE_URL` to those same local URLs before running `docker compose up --build -d`. Install and start Docker Desktop first. Open [http://roblox.localhost:8080](http://roblox.localhost:8080) (or `http://127.0.0.1:5000`); the root redirects to the existing Roblox landing page at `/index.html`. Signed-in users can redeem codes at `/promotions.html`. The API/site host is [http://api.roblox.localhost:8080](http://api.roblox.localhost:8080), with the application form at `/auth/application` and admin panel at `/admin`; staff with the `ManagePromocodes` permission manage codes at `/admin/promocodes`. All published ports bind to `127.0.0.1`; the backend stays private on the Compose network and is routed through the proxy. Persistent database, uploaded storage, and public files use named volumes.
+In PowerShell, set `$env:FRONTEND_BASE_URL` and `$env:STUDIO_BASE_URL` to those same local URLs before running `docker compose up --build -d`. Install and start Docker Desktop first. Open [http://kawaii.localhost:8080](http://kawaii.localhost:8080) (or `http://127.0.0.1:5000`); the Kawaii landing page and its login/signup links are available there. Signed-in users can redeem codes at `/promotions.html`. The API/site host is [http://api.kawaii.localhost:8080](http://api.kawaii.localhost:8080), with the application form at `/auth/application` and admin panel at `/admin`; staff with the `ManagePromocodes` permission manage codes at `/admin/promocodes`. All published ports bind to `127.0.0.1`; the backend stays private on the Compose network and is routed through the proxy. Persistent database, uploaded storage, and public files use named volumes.
 
 ### macOS
 

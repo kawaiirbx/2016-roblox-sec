@@ -225,14 +225,14 @@ export default function RobuxPage() {
   return (
     <main className={styles.page}>
       <h1 className={styles.title}>
-        Buy ROBUX<sup>™</sup>
+        Buy Robux
       </h1>
       <div className={styles.content}>
         <aside className={styles.promoCard} aria-label="Robux information">
           <img className={styles.promoBadge} src="/assets/robux-icon.png" alt="" />
           <img className={styles.promoCharacter} src="/assets/robux-richman.png" alt="" />
           <p className={styles.promoCopy}>
-            Get ROBUX to purchase upgrades for your avatar or to buy special abilities in games.
+            Get Robux to purchase avatar upgrades or special abilities in Kawaii experiences.
           </p>
         </aside>
         <div className={styles.productList}>
@@ -258,7 +258,7 @@ export default function RobuxPage() {
                         )}
                       </div>
                       <p className={styles.bonusCopy}>
-                        Want to get {item.bonus} Bonus ROBUX? <a href="#">Join Builders Club</a>
+                        Want {item.bonus} bonus Robux? <a href="/internal/membership">Join Kawaii Club</a>
                       </p>
                     </div>
                   </div>

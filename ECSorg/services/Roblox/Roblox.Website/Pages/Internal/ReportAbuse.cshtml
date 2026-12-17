@@ -27,7 +27,7 @@
                     <option value="@AbuseReportReason.BadPrivateMessage">Private Message</option>
                 </select>
                 <label class="mt-4">Enter a report message. Try to include as much detail as possible, such as names of users involved and links to screenshots (if applicable).</label>
-                <textarea name="reportMessage" type="text" class="form-control" placeholder="Roblox Asset ID or Roblox URL" rows="5" maxlength="1000">@(Model.reportMessage ?? "")</textarea>
+                <textarea name="reportMessage" type="text" class="form-control" placeholder="Asset ID, URL, or other relevant details" rows="5" maxlength="1000">@(Model.reportMessage ?? "")</textarea>
                 <p class="fst-italic mt-2">If you need to include images, upload them to a site such as <a href="https://imgur.com/upload" rel="noopener nofollow noreferrer" target="_blank">imgur</a>, <a href="https://imgbb.com/" rel="noopener nofollow noreferrer" target="_blank">imgbb</a>, or discord, then paste a link to them.</p>
                 @Html.AntiForgeryToken()
                 <div style="max-width: 100px;" class="mt-2">

@@ -493,7 +493,7 @@ public class RobloxUserIdAppSocial : AppSocialMedia
 {
     public RobloxUserIdAppSocial(string userId) : base(userId, SocialMediaSite.RobloxUserId)
     {
-        url = "https://www.roblox.com/users/" + userId + "/profile";
+        url = Roblox.Configuration.BaseUrl.TrimEnd('/') + "/users/" + userId + "/profile";
     }
 }
 

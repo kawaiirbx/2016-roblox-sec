@@ -11,9 +11,9 @@ stores/
   {storeName}.js    - Stores that are shared by more than one page. Should be rarely used.
 pages/              - NextJS pages directory
 services/
-  {serviceName}.js  - Services that connect to the Roblox web api. 
+  {serviceName}.js  - Services that connect to the Kawaii web API.
                     The {serviceName} is usually equal to the api 
-                    site prefix (e.g. "groups.roblox.com" would be "groups")
+                    site prefix (for example, "groups" for the groups API)
 public/             - Public files, such as images or non-react js
 models/
   {name}.js         - Typedefs

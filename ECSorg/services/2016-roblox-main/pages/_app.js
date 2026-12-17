@@ -1,7 +1,7 @@
 import '../styles/globals.css';
 import '../styles/helpers/textHelpers.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
-// Roblox CSS
+// Kawaii icon styles
 import '../styles/roblox/icons.css';
 import Navbar from '../components/navbar';
 import React, {useEffect, useState} from 'react';
@@ -20,30 +20,10 @@ import getFlag from "../lib/getFlag";
 import Chat from "../components/chat";
 
 if (typeof window !== 'undefined') {
-  console.log(String.raw`
-      _______      _________      _____       ______     _
-     / _____ \    |____ ____|    / ___ \     | ____ \   | |
-    / /     \_\       | |       / /   \ \    | |   \ \  | |
-    | |               | |      / /     \ \   | |   | |  | |
-    \ \______         | |      | |     | |   | |___/ /  | |
-     \______ \        | |      | |     | |   |  ____/   | |
-            \ \       | |      | |     | |   | |        | |
-     _      | |       | |      \ \     / /   | |        |_|
-    \ \_____/ /       | |       \ \___/ /    | |         _
-     \_______/        |_|        \_____/     |_|        |_|
-
-     Keep your account safe! Do not paste any text here.
-
-     If someone is asking you to paste text here then you're
-     giving someone access to your account, your gear, and
-     your ROBUX.
-
-     To learn more about keeping your account safe you can go to
-
-     https://en.help.roblox.com/hc/en-us/articles/203313380-Account-Security-Theft-Keeping-your-Account-Safe-`);
+  console.warn('Kawaii will never ask you to paste code into the browser console. Never share your password or session details.');
 }
 
-function RobloxApp({ Component, pageProps }) {
+function KawaiiApp({ Component, pageProps }) {
   // set theme:
   // jss globals apparently don't support parameters/props, so the only way to do a dynamic global style is to either append a <style> element, use setAttribute(), or append a css file.
   // @ts-ignore
@@ -61,7 +41,7 @@ function RobloxApp({ Component, pageProps }) {
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin={''} />
       <title>{pageProps.title || 'Kawaii'}</title>
-      <link rel='icon' type="image/vnd.microsoft.icon" href='/favicon.ico' />
+      <link rel='icon' type="image/svg+xml" href='/img/logo_r.svg' />
       <meta name='viewport' content='width=device-width, initial-scale=1' />
     </Head>
     <AuthenticationStore.Provider>
@@ -83,4 +63,4 @@ function RobloxApp({ Component, pageProps }) {
   </div>
 }
 
-export default RobloxApp;
+export default KawaiiApp;

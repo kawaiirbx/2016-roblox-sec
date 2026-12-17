@@ -3,10 +3,12 @@ import NavigationStore from "../../../stores/navigation";
 
 const useLogoStyles = createUseStyles({
   imgDesktop: {
-    width: '118px',
+    width: '30px',
     height: '30px',
-    backgroundImage: `url(/img/roblox_logo.svg)`,
-    backgroundSize: '118px 30px',
+    backgroundImage: `url(/img/logo_r.svg)`,
+    backgroundSize: 'contain',
+    backgroundRepeat: 'no-repeat',
+    backgroundPosition: 'center',
     display: 'none',
     '@media(min-width: 1301px)': {
       display: 'block',
@@ -46,7 +48,7 @@ const Logo = () => {
     <div className={s.openSideNavMobile + ' icon-menu'} onClick={() => {
       navStore.setIsSidebarOpen(!navStore.isSidebarOpen);
     }}></div>
-    <div className={s.imgDesktop}></div>
+    <div className={s.imgDesktop} role='img' aria-label='Kawaii'></div>
     <div className={s.imgMobileWrapper}>
       <img className={s.imgMobile} src='/img/logo_r.svg' alt='Kawaii' />
     </div>

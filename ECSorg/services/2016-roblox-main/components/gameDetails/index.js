@@ -1,4 +1,3 @@
-// reference: https://web.archive.org/web/20150228101148mp_/http://www.roblox.com/Work-at-a-Pizza-Place-place?id=192800
 import React, { useEffect } from "react";
 import { createUseStyles } from "react-jss";
 import AdBanner from "../ad/adBanner";

@@ -77,11 +77,11 @@ export const formatSummaryResponse = (resp, type = 'User') => {
 
   const result = [
     isUser && [
-      'Builders Club Stipend',
+      'Kawaii Club Stipend',
       fNum(resp.premiumStipendsTotal),
     ],
     isUser && [
-      'Builders Club Stipend Bonus',
+      'Kawaii Club Stipend Bonus',
       '',
     ],
     [

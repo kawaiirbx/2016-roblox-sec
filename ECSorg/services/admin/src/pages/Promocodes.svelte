@@ -12,11 +12,28 @@
 	let rewardType = "Robux";
 	let rewardAmount = "";
 	let assetId = "";
+	let rewardType2 = "";
+	let rewardAmount2 = "";
+	let assetId2 = "";
 	let maxRedemptions = "1";
 	let loading = true;
 	let saving = false;
 	let errorMessage = "";
 	let successMessage = "";
+
+	$: if (rewardType2 && rewardType2 === rewardType) {
+		rewardType2 = "";
+		rewardAmount2 = "";
+		assetId2 = "";
+	}
+
+	const formatReward = (type: string, amount: number | null, hatId: number | null) =>
+		type === "Asset" ? `Hat ${hatId}` : `${amount} ${type === "Tickets" ? "Tix" : type}`;
+
+	const formatRewards = (promo: any) => [
+		formatReward(promo.rewardType, promo.rewardAmount, promo.assetId),
+		promo.rewardType2 && formatReward(promo.rewardType2, promo.rewardAmount2, promo.assetId2),
+	].filter(Boolean).join(" + ");
 
 	const loadPromocodes = async () => {
 		const result = await request.get("/promocodes");
@@ -50,12 +67,18 @@
 				rewardType,
 				rewardAmount: rewardType === "Asset" ? null : Number(rewardAmount),
 				assetId: rewardType === "Asset" ? Number(assetId) : null,
+				rewardType2: rewardType2 || null,
+				rewardAmount2: !rewardType2 || rewardType2 === "Asset" ? null : Number(rewardAmount2),
+				assetId2: rewardType2 === "Asset" ? Number(assetId2) : null,
 				maxRedemptions: Number(maxRedemptions),
 			});
 			successMessage = `Promocode created: ${result.data.code}`;
 			code = "";
 			rewardAmount = "";
 			assetId = "";
+			rewardType2 = "";
+			rewardAmount2 = "";
+			assetId2 = "";
 			await loadPromocodes();
 		} catch (error) {
 			errorMessage = error.message;
@@ -121,8 +144,23 @@
 					<label for="asset-id">Hat asset ID</label>
 					<input id="asset-id" class="form-control mb-2" type="number" min="1" bind:value={assetId} required />
 				{:else}
-					<label for="reward-amount">Amount (1–10,000,000)</label>
+					<label for="reward-amount">Amount per redemption (1–10,000,000)</label>
 					<input id="reward-amount" class="form-control mb-2" type="number" min="1" max="10000000" bind:value={rewardAmount} required />
+				{/if}
+
+				<label for="reward-type-2">Bonus reward (optional)</label>
+				<select id="reward-type-2" class="form-select mb-2" bind:value={rewardType2}>
+					<option value="">No bonus reward</option>
+					<option value="Robux" disabled={rewardType === "Robux"}>Robux</option>
+					<option value="Tickets" disabled={rewardType === "Tickets"}>Tix</option>
+					<option value="Asset" disabled={rewardType === "Asset"}>Hat by asset ID</option>
+				</select>
+				{#if rewardType2 === "Asset"}
+					<label for="asset-id-2">Bonus hat asset ID</label>
+					<input id="asset-id-2" class="form-control mb-2" type="number" min="1" bind:value={assetId2} required />
+				{:else if rewardType2}
+					<label for="reward-amount-2">Bonus amount per redemption (1–10,000,000)</label>
+					<input id="reward-amount-2" class="form-control mb-2" type="number" min="1" max="10000000" bind:value={rewardAmount2} required />
 				{/if}
 
 				<label for="max-redemptions">Maximum redemptions</label>
@@ -140,14 +178,14 @@
 					<table class="table">
 						<thead>
 							<tr>
-								<th>Code</th><th>Reward</th><th>Redemptions</th><th>Status</th><th>Created</th><th>Actions</th>
+								<th>Code</th><th>Rewards</th><th>Redemptions</th><th>Status</th><th>Created</th><th>Actions</th>
 							</tr>
 						</thead>
 						<tbody>
 							{#each promocodes as promo}
 								<tr>
 									<td>{promo.code}</td>
-									<td>{promo.rewardType === "Asset" ? `Hat ${promo.assetId}` : `${promo.rewardAmount} ${promo.rewardType}`}</td>
+									<td>{formatRewards(promo)} per redemption</td>
 									<td>{promo.redemptionCount} / {promo.maxRedemptions}</td>
 									<td>{promo.isActive ? "Active" : "Inactive"}</td>
 									<td>{new Date(promo.createdAt).toLocaleString()}</td>
