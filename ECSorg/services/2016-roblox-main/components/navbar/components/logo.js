@@ -13,17 +13,19 @@ const useLogoStyles = createUseStyles({
     },
   },
   imgMobile: {
-    backgroundImage: `url(/img/logo_R.svg)`,
     width: '30px',
     height: '30px',
     display: 'block',
-    backgroundSize: '30px',
+    objectFit: 'contain',
     '@media(min-width: 1301px)': {
       display: 'none',
     },
   },
   imgMobileWrapper: {
     marginLeft: '40px',
+    '@media(max-width: 991px)': {
+      marginLeft: '8px',
+    },
   },
   col: {
     maxWidth: '140px',
@@ -43,13 +45,13 @@ const Logo = () => {
   const s = useLogoStyles();
   const navStore = NavigationStore.useContainer();
 
-  return <div className={`${s.col} col-2 col-lg-2`}>
+  return <div className={`${s.col} col-3 col-lg-2`}>
     <div className={s.openSideNavMobile + ' icon-menu'} onClick={() => {
       navStore.setIsSidebarOpen(!navStore.isSidebarOpen);
     }}></div>
     <div className={s.imgDesktop}></div>
     <div className={s.imgMobileWrapper}>
-      <div className={s.imgMobile}></div>
+      <img className={s.imgMobile} src="/img/logo_R.svg" alt="Kawaii logo" />
     </div>
   </div>
 }
