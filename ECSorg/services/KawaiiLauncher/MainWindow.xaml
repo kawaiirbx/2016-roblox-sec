@@ -1,0 +1,59 @@
+<Window x:Class="KawaiiLauncher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="Kawaii Launcher"
+        Width="1280"
+        Height="820"
+        MinWidth="860"
+        MinHeight="560"
+        Background="#FFF7F7F7"
+        Loaded="Window_Loaded"
+        Closing="Window_Closing">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="#FD7C7C">
+            <Grid Margin="14,9">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="42" />
+                    <RowDefinition Height="40" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="30" Height="30" CornerRadius="7" Background="White" Margin="0,0,10,0">
+                        <TextBlock Text="K" FontSize="20" FontWeight="Bold" Foreground="#FD7C7C"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <TextBlock Text="Kawaii Launcher" FontSize="20" FontWeight="SemiBold"
+                               Foreground="#51283B" VerticalAlignment="Center" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal"
+                            HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button Content="Back" Padding="12,5" Margin="4,0" Click="Back_Click" />
+                    <Button Content="Forward" Padding="12,5" Margin="4,0" Click="Forward_Click" />
+                    <Button Content="Refresh" Padding="12,5" Margin="4,0" Click="Refresh_Click" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Discord App ID" Foreground="#51283B" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBox x:Name="DiscordApplicationIdBox" Width="190" Height="27" Padding="5,3"
+                             ToolTip="Public Application ID from the Discord Developer Portal" />
+                    <TextBlock Text="Large image key" Foreground="#51283B" VerticalAlignment="Center" Margin="14,0,8,0" />
+                    <TextBox x:Name="DiscordImageKeyBox" Width="145" Height="27" Padding="5,3"
+                             ToolTip="Optional image asset key uploaded to your Discord application" />
+                    <Button Content="Enable Discord Presence" Padding="12,5" Margin="12,0,0,0"
+                            Click="ConnectDiscord_Click" />
+                    <TextBlock x:Name="PresenceStatus" Text="Discord presence reconnects automatically after setup."
+                               Foreground="#51283B" VerticalAlignment="Center" Margin="12,0,0,0"
+                               TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <wv2:WebView2 x:Name="Browser" />
+    </DockPanel>
+</Window>

@@ -11,10 +11,7 @@ const UrlUtilities = (() => {
       return baseDomainParsed.hostname;
       console.log(baseDomainParsed.hostname)
     }else if (baseDomainParsed.type === ParseResultType.Reserved) {
-      if (baseDomainParsed.hostname === 'economy-simulator.org') {
-        return 'economy-simulator.org';
-      }
-      throw new Error('The only allowed reserved domain type is economy-simulator.org, got ' + baseDomainParsed.hostname);
+      return baseDomainParsed.hostname;
     } else {
       //throw new Error('Unsupported domain type: ' + baseDomainParsed.type);
     }
@@ -66,18 +63,7 @@ const actualHandler = async (req, res) => {
       validateStatus: () => true,
     });
     for (const item of Object.getOwnPropertyNames(result.headers)) {
-      let value = result.headers[item];
-      if (item === 'set-cookie') {
-        // TODO: "localhost" needs to be configurable
-        if (typeof value === 'string') {
-          value = value.replace(/roblox\.com/g, 'sakurarev.cc.cd');
-        } else {
-          value.forEach((v, i, arr) => {
-            arr[i] = v.replace(/roblox\.com/g, 'sakurarev.cc.cd');
-          });
-        }
-      }
-      res.setHeader(item, value);
+      res.setHeader(item, result.headers[item]);
     }
     res.status(result.status);
     res.send(result.data);

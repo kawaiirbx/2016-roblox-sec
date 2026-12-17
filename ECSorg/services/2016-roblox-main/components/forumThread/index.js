@@ -17,7 +17,7 @@ import BcOverlay from "../bcOverlay";
 
 const useStyles = createUseStyles({
   forumHeader: {
-    background: '#e8a9c2',
+    background: '#FD7C7C',
     '& a': {
       color: '#1e1e1f',
     },

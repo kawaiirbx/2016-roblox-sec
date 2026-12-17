@@ -15,9 +15,9 @@ public class MembershipMetadata
     private static List<MembershipMetadata> _membershipMetadata = new()
     {
         new MembershipMetadata(MembershipType.None, "None", 0),
-        new MembershipMetadata(MembershipType.BuildersClub, "Builders Club", 15),
-        new MembershipMetadata(MembershipType.TurboBuildersClub, "Turbo Builders Club", 35),
-        new MembershipMetadata(MembershipType.OutrageousBuildersClub, "Outrageous Builders Club", 60),
+        new MembershipMetadata(MembershipType.BuildersClub, "Kawaii Club", 15),
+        new MembershipMetadata(MembershipType.TurboBuildersClub, "Kawaii Plus", 35),
+        new MembershipMetadata(MembershipType.OutrageousBuildersClub, "Kawaii Ultra", 100),
     };
 
     public static MembershipMetadata GetMetadata(MembershipType membershipType)

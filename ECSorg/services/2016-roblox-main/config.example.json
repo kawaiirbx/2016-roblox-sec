@@ -1,6 +1,8 @@
 {
   "serverRuntimeConfig": {
-    "backend": {}
+    "backend": {
+      "baseUrl": "http://localhost:5000"
+    }
   },
   "publicRuntimeConfig": {
     "backend": {
@@ -17,8 +19,8 @@
         "gameGenreFilterMethod": "default",
         "gameGenreFilterSupported": true
       },
-      "baseUrl": "https://www.roblox.com",
-      "apiFormat": "https://{0}.roblox.com{1}"
+      "baseUrl": "",
+      "apiFormat": "/apisite/{0}{1}"
     }
   }
 }

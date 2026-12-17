@@ -48,7 +48,7 @@ const Footer = props => {
         }
         <div className='col-12 col-lg-10 offset-lg-1'>
           <p className={`${s.text}`}>
-            We Are Sakura
+            We Are Kawaii
           </p>
         </div>
       </div>

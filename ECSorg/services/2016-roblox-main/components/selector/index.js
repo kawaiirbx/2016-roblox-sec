@@ -27,12 +27,12 @@ const useSelectorStyles = createUseStyles({
   },
   selectorClosedPink: {
     '&:hover': {
-      background: '#e8a9c2',
+      background: '#FD7C7C',
       color: '#1e1e1f',
     },
   },
   selectorOpenPink: {
-    background: '#e8a9c2',
+    background: '#FD7C7C',
     color: '#1e1e1f',
   },
   selectorCaret: {
@@ -56,7 +56,7 @@ const useSelectorStyles = createUseStyles({
   },
   selectOptionPink: {
     '&:hover': {
-      boxShadow: '4px 0 0 0 #e8a9c2 inset',
+      boxShadow: '4px 0 0 0 #FD7C7C inset',
     },
   },
 });

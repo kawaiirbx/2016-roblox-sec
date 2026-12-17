@@ -89,7 +89,7 @@ const Games = props => {
                     value: 'top-paid',
                   },
                   {
-                    name: 'Builders Club',
+                    name: 'Kawaii Club',
                     value: 'builders-club',
                   },
                 ]}/>
