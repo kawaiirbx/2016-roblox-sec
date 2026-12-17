@@ -258,7 +258,7 @@ export default function RobuxPage() {
                         )}
                       </div>
                       <p className={styles.bonusCopy}>
-                        Want {item.bonus} bonus Robux? <a href="/internal/membership">Join Kawaii Club</a>
+                        Want {item.bonus} bonus Robux? <a href="/internal/membership">Join Builders Club</a>
                       </p>
                     </div>
                   </div>
