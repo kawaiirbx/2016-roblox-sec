@@ -39,7 +39,7 @@
                 </StackPanel>
 
                 <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="Discord App ID" Foreground="#51283B" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBlock Text="Discord App ID (one-time setup)" Foreground="#51283B" VerticalAlignment="Center" Margin="0,0,8,0" />
                     <TextBox x:Name="DiscordApplicationIdBox" Width="190" Height="27" Padding="5,3"
                              ToolTip="Public Application ID from the Discord Developer Portal" />
                     <TextBlock Text="Large image key" Foreground="#51283B" VerticalAlignment="Center" Margin="14,0,8,0" />

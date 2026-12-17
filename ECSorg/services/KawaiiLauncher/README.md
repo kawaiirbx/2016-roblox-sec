@@ -11,13 +11,15 @@ The Application ID is public configuration, not a bot token. The optional large-
 Install the .NET 10 SDK and the Microsoft Edge WebView2 Runtime on Windows, then run from this directory:
 
 ```powershell
-dotnet publish .\KawaiiLauncher.csproj -c Release -r win-x64 --self-contained true
+dotnet publish .\KawaiiLauncher.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeAllContentForSelfExtract=true
 ```
 
 The single-file executable is written to:
 
 ```text
-bin\Release\net10.0-windows\win-x64\publish\KawaiiLauncher.exe
+bin\Release\net10.0-windows\win-x64\publish\Kawaii Launcher.exe
 ```
 
-The project can also be cross-published from Linux if the Windows desktop targeting packs restore successfully. The target Windows machine still needs the Microsoft Edge WebView2 Runtime. The launcher loads the live site, so `kwi.us.ci` and its Cloudflare Tunnel must be reachable for the website to open.
+The executable bundles the app, .NET runtime, and its content without sidecar DLLs or other files. The target Windows machine still needs the Microsoft Edge WebView2 Runtime. The launcher uses a persistent WebView2 profile under the current Windows user's Local AppData, so cookies survive closing and reopening the launcher on that same Windows account. The profile does not roam between computers or Windows accounts.
+
+Enter a Discord Application ID once to enable Rich Presence; the ID is saved locally and presence reconnects automatically while Discord is running. The launcher loads `https://kwi.us.ci/index.html`, so that domain and its tunnel must be reachable.
