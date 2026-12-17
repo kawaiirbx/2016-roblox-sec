@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createUseStyles } from "react-jss";
+import { getBaseUrl, getFullUrl } from "../../../../lib/request";
 import { getCreatedItems, uploadAsset } from "../../../../services/develop";
 import AuthenticationStore from "../../../../stores/authentication";
 import ActionButton from "../../../actionButton";
@@ -17,14 +18,14 @@ const detailsMap = {
     name: 'Shirt',
     namePlural: 'Shirts',
     title: 'a Shirt',
-    templateUrl: '',
+    templateUrl: `${getFullUrl('rbxcdn', `/static/images/Template-Shirts-R15_07262019.png`)}`,
     fileLabel: 'image',
   },
   12: {
     name: 'Pants',
     namePlural: 'pants',
     title: 'Pants',
-    templateUrl: '',
+    templateUrl: `${getFullUrl('rbxcdn', `/static/images/Template-Shirts-R15_07262019.png`)}`,
     fileLabel: 'image',
   },
   3: {
@@ -110,7 +111,7 @@ const Clothing = props => {
   if (!details) return null;
   return <div className='row'>
     <div className='col-12'>
-      <h2>Create {details.title} {!details.subtext ? <span className={s.subtext}>Use an image editor to prepare an original clothing design for Kawaii.</span> : null}
+      <h2>Create {details.title} {!details.subtext ? <span className={s.subtext}>Don't know how? <a href='https://developer.roblox.com/articles/How-to-Make-Shirts-and-Pants-for-Roblox-Characters'>Click Here</a></span> : null}
 
       </h2>
 

@@ -28,8 +28,8 @@ const useStyles = createUseStyles({
     paddingTop: '5px',
   },
   count: {
-    background: '#FD7C7C',
-    border: '1px solid #FD7C7C',
+    background: '#e8a9c2',
+    border: '1px solid #d88daa',
     color: '#1e1e1f',
     borderRadius: '10px',
     padding: '2px 7px',

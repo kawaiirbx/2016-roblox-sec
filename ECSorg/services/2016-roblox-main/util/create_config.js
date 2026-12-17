@@ -12,7 +12,6 @@ const main = () => {
     "serverRuntimeConfig": {
       backend: {
         csrfKey: crypto.randomBytes(64).toString('base64'),
-        baseUrl: process.env.INTERNAL_API_BASE_URL || 'http://localhost:5000',
       }
     },
     "publicRuntimeConfig": {
@@ -34,8 +33,8 @@ const main = () => {
           avatarPageOutfitCreatedAtAvailable: false,
           catalogDetailsPageOwnersTabEnabled: false,
         },
-        "baseUrl": "",
-        "apiFormat": "/apisite/{0}{1}"
+        "baseUrl": "https://www.roblox.com",
+        "apiFormat": "https://{0}.roblox.com{1}"
       }
     },
   }));

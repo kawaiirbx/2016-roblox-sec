@@ -4,7 +4,7 @@ local http = game:GetService("HttpService");
 http.HttpEnabled = false;
 
 -- begin dynamiclly edited
-local url = "WEBSITE_BASE_URL";
+local url = "https://economy-simulator.org";
 local port = 64989;
 local placeId = 5;
 local creatorType = Enum.CreatorType.User;

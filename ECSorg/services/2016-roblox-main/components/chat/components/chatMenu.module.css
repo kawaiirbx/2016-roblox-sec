@@ -7,7 +7,7 @@
 }
 
 .chatMenuHeader {
-    background: #FD7C7C;
+    background: #e8a9c2;
     height: 32px;
     border-top-right-radius: 4px;
     border-top-left-radius: 4px;
@@ -63,17 +63,15 @@
     position: fixed;
     bottom: 0;
     width: 249px;
-    border: 1px solid #FD7C7C;
-    border-radius: 0 0 4px 4px;
-    background: #fff7f7;
-    color: #1e1e1f;
+    border: none;
     padding-bottom: 10px;
     padding-top: 10px;
     padding-left: 10px;
+    border-top: 1px solid #e1e1e1;
 }
 
 .chatMessageBox:focus-visible {
+    border: none;
     outline: none;
-    border-color: #FD7C7C;
-    box-shadow: 0 0 0 2px rgb(253 124 124 / 25%);
+    box-shadow: none;
 }

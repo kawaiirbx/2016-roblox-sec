@@ -43,13 +43,13 @@ const useFormStyles = createUseStyles({
     padding: '4px 8px',
     cursor: 'pointer',
     '&:focus, &:focus-visible': {
-      outline: '2px solid #FD7C7C',
+      outline: '2px solid #e8a9c2',
       outlineOffset: '1px',
-      boxShadow: '0 0 0 3px rgba(253, 124, 124, 0.35)',
+      boxShadow: '0 0 0 3px rgba(232, 169, 194, 0.35)',
     },
     '&:active': {
-      background: '#FD7C7C',
-      borderColor: '#FD7C7C',
+      background: '#e8a9c2',
+      borderColor: '#d88daa',
     },
   },
   genderUnselected: {

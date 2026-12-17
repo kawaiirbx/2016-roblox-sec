@@ -9,7 +9,7 @@ import ForumContainer from "../forumContainer";
 
 const useStyles = createUseStyles({
   subheaderCard: {
-    background: '#FD7C7C',
+    background: '#e8a9c2',
     color: '#1e1e1f',
   },
   leftTable: {

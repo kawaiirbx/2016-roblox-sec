@@ -12,7 +12,7 @@ const useStyles = createUseStyles({
     border: '1px solid #c3c3c3',
   },
   messageCheckbox: {
-    accentColor: '#FD7C7C',
+    accentColor: '#e8a9c2',
   },
   buttonWrapper: {
     marginTop: '3px',

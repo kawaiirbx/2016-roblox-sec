@@ -1,2 +1,2 @@
-cd /d "%~dp0"
+cd "C:\Users\lannu\Desktop\ecs\services\game-server"
 npm run start

@@ -14,7 +14,7 @@ const DevelopPage = props => {
 
 DevelopPage.getInitialProps = () => {
   return {
-    title: 'Develop - Kawaii',
+    title: 'Develop - Sakura',
   }
 }
 

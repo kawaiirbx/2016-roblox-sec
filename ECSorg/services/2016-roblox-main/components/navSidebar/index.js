@@ -13,7 +13,7 @@ const useNavSideBarStyles = createUseStyles({
   },
   card: {
     width: '175px',
-    background: '#FD7C7C',
+    background: '#f7c8dc',
     height: '100vh',
     paddingLeft: '10px',
     paddingRight: '10px',
@@ -26,13 +26,13 @@ const useNavSideBarStyles = createUseStyles({
     color: '#1e1e1f',
   },
   divider: {
-    borderBottom: '2px solid #C94A4A',
+    borderBottom: '2px solid #e8a9c2',
     height: '2px',
     width: '100%',
   },
   upgradeNowButton: {
     marginTop: '10px',
-    background: '#F56A6A',
+    background: '#e8a9c2',
     fontSize: '15px',
     fontWeight: 500,
     width: '100%',
@@ -42,7 +42,7 @@ const useNavSideBarStyles = createUseStyles({
     color: '#1e1e1f',
     borderRadius: '4px',
     '&:hover': {
-      background: '#E96565',
+      background: '#de91ae',
     },
   },
 });
@@ -80,7 +80,6 @@ const NavSideBar = props => {
       <LinkEntry name='Friends' url={'/users/' + authStore.userId + '/friends'} icon='icon-nav-friends' count={authStore.notificationCount.friendRequests} />
       <LinkEntry name='Character' url='/My/Character.aspx' icon='icon-nav-charactercustomizer' />
       <LinkEntry name='Inventory' url={'/users/' + authStore.userId + '/inventory'} icon='icon-nav-inventory' />
-      <LinkEntry name='Promocodes' url='/promotions.html' icon='icon-nav-shop' />
       <LinkEntry name='Trade' url='/My/Trades.aspx' icon='icon-nav-trade' count={authStore.notificationCount.trades} />
       <LinkEntry name='Groups' url='/My/Groups.aspx' icon='icon-nav-group' />
       <LinkEntry name='Forums' url='/Forum/Default.aspx' icon='icon-nav-forum' />

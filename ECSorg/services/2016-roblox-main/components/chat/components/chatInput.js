@@ -15,7 +15,7 @@ const ChatInput = props => {
     broadcastTypingTimer: null,
   });
 
-  return <input autoFocus={true} ref={inputRef} type='text' maxLength={255} disabled={locked} className={styles.chatMessageBox} placeholder='Send a message' onKeyDown={e => {
+  return <input autoFocus={true} ref={inputRef} type='text' className={styles.chatMessageBox} placeholder='Send a message' onKeyDown={e => {
     if (locked) return;
 
     if (conversationId) {
@@ -51,11 +51,12 @@ const ChatInput = props => {
         typingState.current.timer = null;
       }
 
-      const message = e.currentTarget.value;
-      if (message.length < 3 || message.length > 255) return;
-
       setLocked(true);
+      const message = e.currentTarget.value;
       if (conversationId === null) {
+        if (!message || message.length < 3 || message.length > 255)
+          return; // Invalid message
+
         // We have to create a conversation, THEN send the message
         startOneToOneConversation({
           userId: user.id,
@@ -92,11 +93,9 @@ const ChatInput = props => {
             message: message,
           }).then((msg) => {
             addCreatedMessage(msg, d.conversation.id);
-            if (inputRef.current) inputRef.current.value = '';
-            const selectedConversation = store.selectedConversation.find(a => a.user.id === user.id);
-            if (selectedConversation) selectedConversation.conversationId = d.conversation.id;
+            // Update the ID
+            store.selectedConversation.find(a => a.user.id === user.id).conversationId = d.conversation.id;
             store.setSelectedConversation([...store.selectedConversation]);
-            setLocked(false);
           }).catch(e => {
             setLocked(false);
             // todo: feedback

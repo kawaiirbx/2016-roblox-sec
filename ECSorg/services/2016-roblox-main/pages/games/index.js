@@ -13,7 +13,7 @@ const GamesPage = props => {
 export const getStaticProps = () => {
   return {
     props: {
-      title: 'Games - Kawaii',
+      title: 'Games - Sakura',
     }
   }
 }

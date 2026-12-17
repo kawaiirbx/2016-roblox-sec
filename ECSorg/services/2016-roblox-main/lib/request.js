@@ -38,7 +38,7 @@ const request = async (method, url, data) => {
       if (typeof authHeaderValue === 'string')
         headers[config.serverRuntimeConfig.backend.authorizationHeader || 'authorization'] = authHeaderValue;
       // Custom user agent
-      headers['user-agent'] = 'Kawaii/1.0';
+      headers['user-agent'] = 'Roblox2016/1.0';
     }
     const result = await axios.request({
       method,

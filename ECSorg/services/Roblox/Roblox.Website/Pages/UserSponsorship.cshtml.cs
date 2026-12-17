@@ -49,7 +49,7 @@ public class UserSponsorship : RobloxPageModel
             default:
                 throw new NotImplementedException();
         }
-        // The redirect is served from the Kawaii site origin.
+        // url format should be https://www.roblox.com/userads/redirect?data=OTE1MDk3OHwvZ3JvdXBzLzYyMzIwOTE1
         // decode 9141137|/TRY-ON-900-Hair-Combo-Shop-item?ID=6869700484
     }
 }

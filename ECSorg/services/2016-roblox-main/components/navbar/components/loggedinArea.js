@@ -22,7 +22,7 @@ const useDropdownStyles = createUseStyles({
     fontSize: '16px',
     '&:hover': {
       background: '#eaeaea',
-      borderLeft: '4px solid #FD7C7C',
+      borderLeft: '4px solid #0074BD',
     },
     '&:hover > a': {
       marginLeft: '-4px',

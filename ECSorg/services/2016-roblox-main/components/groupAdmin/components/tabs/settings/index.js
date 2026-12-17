@@ -48,7 +48,7 @@ const GroupSettings = props => {
       <p className='fw-bold mb-1'>Entry Qualifications</p>
       <input type='checkbox' checked={bcRequired} onChange={v => {
         setBcRequired(v.currentTarget.checked);
-      }} /> <span>User must have Kawaii membership.</span>
+      }} /> <span>User must have Builders Club.</span>
     </div>
 
     <div className='col-12 mt-4'>

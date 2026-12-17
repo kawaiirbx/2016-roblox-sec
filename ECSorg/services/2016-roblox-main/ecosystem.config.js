@@ -1,7 +1,7 @@
 module.exports = {
   apps: [
     {
-      name: "Kawaii Frontend",
+      name: "2016 Roblox Frontend",
       script: "npm",
       args: "run start",
       instances: 1,

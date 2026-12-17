@@ -12,7 +12,7 @@ import Search from "./components/search";
 
 const useNavBarStyles = createUseStyles({
   navbar: {
-    backgroundColor: '#FD7C7C',
+    backgroundColor: '#f7c8dc',
     '& a.nav-link:focus, & a.nav-link:hover': {
       color: '#51283b',
     },

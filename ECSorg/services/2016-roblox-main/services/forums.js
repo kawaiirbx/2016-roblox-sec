@@ -52,13 +52,13 @@ export const getPostsByUser = ({userId, offset, limit}) => {
 const ForumsCategories = [
   {
     id: 1,
-    name: 'Kawaii',
+    name: 'ROBLOX',
     subCategories: [
       {
         id: 46,
-        name: 'All Things Kawaii',
+        name: 'All Things ROBLOX',
         description:
-          'Discuss Kawaii features, community experiences, and announcements.',
+          'The area for discussions purely about ROBLOX – the features, the games, and company news.',
       },
       {
         id: 14,
@@ -70,13 +70,13 @@ const ForumsCategories = [
         id: 21,
         name: 'Suggestions & Ideas',
         description:
-          'Share your suggestions and ideas for Kawaii here.',
+          'Do you have a suggestion and ideas for ROBLOX? Share your feedback here.',
       },
       {
         id: 54,
-        name: 'Kawaii Events',
+        name: 'BLOXFaires & ROBLOX events',
         description:
-          'Find community events, contests, and meetups hosted by Kawaii players.',
+          'Check here to see the crazy things ROBLOX is doing. Contest information can be found here. ROBLOX is going to be at various Maker Faires and conferences around the globe. Discuss those events here!',
       },
     ],
   },
@@ -86,9 +86,9 @@ const ForumsCategories = [
     subCategories: [
       {
         id: 13,
-        name: 'Kawaii Talk',
+        name: 'ROBLOX Talk',
         description:
-          'A friendly place for Kawaii players to talk about all kinds of topics.',
+          'A popular hangout where ROBLOXians talk about various topics.',
       },
       {
         id: 18,
@@ -106,7 +106,7 @@ const ForumsCategories = [
         id: 35,
         name: `Let's Make a Deal`,
         description:
-          'Talk about collectible trades, item sales, and the Kawaii currency exchange.',
+          'A fast paced community dedicated to mastering the Limited Trades and Sales market, and divining the subtleties of the ROBLOX Currency Exchange.',
       },
     ],
   },

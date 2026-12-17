@@ -36,14 +36,14 @@ public class PlaceUpdate : RobloxPageModel
             assets.RenderAsset(placeId, Type.Place);
             await pm.CreateMessage(contextUserId, 1, "Place Conversion Success",
                 "Hi,\nYour place with ID " + placeId +
-                " has been successfully converted and uploaded. If the conversion did not work properly, reach out to a staff member for assistance. This mailbox is not monitored.\n\n-The Kawaii Team");
+                " has been successfully converted and uploaded. If the conversion did not work properly, reach out to a staff member for assistance. This mailbox is not monitored.\n\n-The Roblox Team");
         }
         catch (Exception e)
         {
             Writer.Info(LogGroup.PlaceConversion, "error converting place: {0}\n{1}", e.Message, e.StackTrace);
             await pm.CreateMessage(contextUserId, 1, "Place Conversion Error",
                 "Hi,\nYour place with ID " + placeId +
-                " could not be converted. This could be due to a temporary outage, or due to a bug with our place conversion system. Reach out to a staff member for assistance. This mailbox is not monitored.\n\n-The Kawaii Team");
+                " could not be converted. This could be due to a temporary outage, or due to a bug with out place conversion system. Reach out to a staff member for assistance. This mailbox is not monitored.\n\n-The Roblox Team");
         }
         finally
         {

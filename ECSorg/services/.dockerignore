@@ -2,8 +2,6 @@ api/public/*
 !api/public/Baseplate.rbxl
 api/storage
 api/node_modules
-2016-roblox-main/node_modules
-2016-roblox-main/.next
 Roblox/**/bin
 Roblox/**/obj
 admin/node_modules
