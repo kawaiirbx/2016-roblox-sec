@@ -20,4 +20,4 @@ The single-file executable is written to:
 bin\Release\net10.0-windows\win-x64\publish\KawaiiLauncher.exe
 ```
 
-The project can also be cross-published from Linux if the Windows desktop targeting packs restore successfully. The target Windows machine still needs the Microsoft Edge WebView2 Runtime. The launcher loads the live site, so `kwi.us.ci` and its Cloudflare Tunnel must be reachable for the website to open.
+The executable bundles the app and its content without sidecar DLLs. The target Windows machine still needs the Microsoft Edge WebView2 Runtime. The launcher loads the live site, so `kwi.us.ci` and its Cloudflare Tunnel must be reachable for the website to open. The project can also be cross-published from Linux if the Windows desktop targeting packs restore successfully.
