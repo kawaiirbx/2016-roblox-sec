@@ -61,6 +61,8 @@ public class ApiController : ControllerBase
     }
 
     [HttpGet("marketplace/productinfo")]
+    [HttpGet("/marketplace/productinfo")]
+    [HttpGet("/api/marketplace/productinfo")]
     public async Task<dynamic> GetProductInfo(long assetId)
     {
         var details = await services.assets.GetAssetCatalogInfo(assetId);
@@ -77,7 +79,7 @@ public class ApiController : ControllerBase
             Creator = new
             {
                 Id = details.creatorTargetId,
-                Name = details.name,
+                Name = details.creatorName,
             },
         };
     }

@@ -6,11 +6,13 @@ interface IWebsiteConfiguration {
 	rccPort: number;
 	port: number;
 	thumbnailWebsocketPort: number;
+	gameWebsocketPort: number;
 	rcc?: string;
 	rccExecutable?: string;
 	content?: string;
 	dockerDisabled?: boolean;
 	websiteBotAuth: string;
+	gameServerAuthorization?: string;
 	renderingAvailable?: boolean;
 }
 

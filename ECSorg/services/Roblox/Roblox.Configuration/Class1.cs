@@ -26,6 +26,7 @@ public static class Configuration
     public static string HCaptchaPrivateKey { get; set; }
     public static IEnumerable<GameServerConfigEntry> GameServerIpAddresses { get; set; }
     public static string GameServerAuthorization { get; set; }
+    public static string? AyaJoinConfigurationSigningKeyPath { get; set; }
     public static string RobloxAppPrefix { get; set; } = "rbxeconsim:";
     public static string AssetValidationServiceUrl { get; set; }
     public static string AssetValidationServiceAuthorization { get; set; }

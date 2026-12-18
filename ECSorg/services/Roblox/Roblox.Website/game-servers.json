@@ -1,10 +1,9 @@
 {
     "GameServers": [
         {
-            "domain": "economy-simulator.org",
-            "ip": "127.0.0.1",
-            "port": 53640,
-            "data": []
+            "domain": "gs1-1.gameserver.com",
+            "ip": "game-server:3040",
+            "maxServerCount": 10
         }
     ]
 }

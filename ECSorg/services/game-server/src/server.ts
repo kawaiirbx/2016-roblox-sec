@@ -3,6 +3,8 @@ import CommandHandler from './controllers';
 let handle = new CommandHandler();
 import express = require('express');
 import axiosStatic from 'axios';
+import * as dgram from 'dgram';
+import * as http from 'http';
 import * as models from './models';
 import * as HTTPExceptions from 'ts-httpexceptions';
 import * as WSLib from 'ws';
@@ -12,6 +14,102 @@ import {getUploadCallbacks} from './rendering';
 const ws = new WSLib.Server({
 	port: conf.thumbnailWebsocketPort || 3040,
 });
+const gameRelayHttp = http.createServer();
+const activeJoinTickets = new Set<string>();
+type GameRelayTarget = { ticket: string; serverPort: number };
+const gameRelayTargets = new WeakMap<http.IncomingMessage, GameRelayTarget>();
+const gameRelayWs = new WSLib.Server({
+	server: gameRelayHttp,
+	maxPayload: 65507,
+	handleProtocols: (protocols: Set<string>) => Array.from(protocols).includes('aya-raknet-v5') ? 'aya-raknet-v5' : false,
+	verifyClient: (info, done) => {
+		const request = info.req;
+		const requestUrl = new URL(request.url || '/', 'http://localhost');
+		const route = requestUrl.pathname.match(/^\/gameserver\/(5364[0-9])$/);
+		const ticket = requestUrl.searchParams.get('ticket');
+		const job = requestUrl.searchParams.get('job');
+		const host = request.headers.host;
+		const rawForwardedProto = request.headers['x-forwarded-proto'];
+		const forwardedProto = (Array.isArray(rawForwardedProto) ? rawForwardedProto[0] : rawForwardedProto || '')
+			.split(',')[0]
+			.trim();
+		const rawForwardedHost = request.headers['x-forwarded-host'];
+		const forwardedHost = (Array.isArray(rawForwardedHost) ? rawForwardedHost[0] : rawForwardedHost || host || '')
+			.split(',')[0]
+			.trim();
+		let expectedOrigin = '';
+		try {
+			expectedOrigin = new URL(`${forwardedProto === 'https' ? 'https' : 'http'}://${forwardedHost}`).origin.toLowerCase();
+		} catch {
+			expectedOrigin = '';
+		}
+		const protocols = (request.headers['sec-websocket-protocol'] || '')
+			.split(',')
+			.map(protocol => protocol.trim());
+
+		let originMatches = false;
+		if (info.origin && host) {
+			try {
+				const originUrl = new URL(info.origin);
+				const expectedOriginUrl = expectedOrigin ? new URL(expectedOrigin) : null;
+				const isCodespacesOrigin = expectedOriginUrl?.protocol === 'https:' &&
+					expectedOriginUrl.hostname.endsWith('.app.github.dev') &&
+					originUrl.origin.toLowerCase() === 'https://localhost:8080';
+				originMatches = originUrl.origin.toLowerCase() === expectedOrigin.toLowerCase() ||
+					isCodespacesOrigin;
+			} catch {
+				originMatches = false;
+			}
+		}
+		const rejectionReasons: string[] = [];
+		if (!route) rejectionReasons.push('invalid game-server route');
+		if (!ticket || ticket.length > 4096 || !job || job.length > 4096) rejectionReasons.push('missing or oversized join credentials');
+		if (!originMatches) rejectionReasons.push('origin mismatch');
+		if (!protocols.includes('aya-raknet-v5')) rejectionReasons.push('missing aya-raknet-v5 subprotocol');
+		if (ticket && activeJoinTickets.has(ticket)) rejectionReasons.push('ticket already active');
+		if (rejectionReasons.length > 0) {
+			if (!originMatches) {
+				console.warn('[game relay] Origin check details:', JSON.stringify({
+					origin: info.origin || null,
+					expectedOrigin: expectedOrigin || null,
+					host: host || null,
+					forwardedHost: forwardedHost || null,
+					forwardedProto: forwardedProto || null,
+				}));
+			}
+			console.warn('[game relay] Rejected WebSocket upgrade:', rejectionReasons.join(', '));
+			done(false, 403, 'Forbidden');
+			return;
+		}
+		if (!route || !ticket || !job) {
+			done(false, 403, 'Forbidden');
+			return;
+		}
+
+		activeJoinTickets.add(ticket);
+		void axiosStatic.get(`${conf.baseUrl}/game/websocket-target`, {
+			params: { ticket, job },
+			headers: {
+				'bot-auth': conf.websiteBotAuth,
+				'user-agent': 'KawaiiGameRelay/1.0',
+			},
+			timeout: 10000,
+		}).then(response => {
+			const serverPort = Number(response.data.serverPort);
+			if (!Number.isInteger(serverPort) || serverPort !== Number(route[1])) {
+				activeJoinTickets.delete(ticket);
+				done(false, 403, 'Forbidden');
+				return;
+			}
+			gameRelayTargets.set(request, { ticket, serverPort });
+			done(true);
+		}).catch(error => {
+			activeJoinTickets.delete(ticket);
+			console.error('[game relay] Ticket validation failed:', (error as Error).message);
+			done(false, 403, 'Forbidden');
+		});
+	},
+});
 const rccContentBaseUrl = 'http://127.0.0.1';
 const assetContentAvailability = new Map<string, { available: boolean; expiresAt: number }>();
 const assetContentPreflight = new Map<number, { promise: Promise<void>; expiresAt: number }>();
@@ -19,6 +117,75 @@ const assetContentPreflight = new Map<number, { promise: Promise<void>; expiresA
 const app = express();
 app.use(express.text({ limit: '250mb' }));
 app.use(express.json());
+
+gameRelayWs.on('connection', (client, request) => {
+	const target = gameRelayTargets.get(request);
+	if (!target) {
+		client.close(1011, 'Game connection is not authorized');
+		return;
+	}
+
+	let clientPacketCount = 0;
+	let gamePacketCount = 0;
+	console.info(`[game relay] WebSocket connected for port ${target.serverPort}`);
+	const gameSocket = dgram.createSocket('udp4');
+	let relayClosed = false;
+	let socketListening = false;
+	const closeRelay = () => {
+		if (relayClosed) return;
+		relayClosed = true;
+		activeJoinTickets.delete(target.ticket);
+		if (socketListening) gameSocket.close();
+	};
+
+	gameSocket.once('listening', () => {
+		socketListening = true;
+		if (relayClosed) gameSocket.close();
+	});
+	gameSocket.on('message', message => {
+		gamePacketCount++;
+		if (gamePacketCount === 1) {
+			console.info(`[game relay] first game packet for port ${target.serverPort}: ${message.length} bytes`);
+		}
+		if (client.readyState === WSLib.OPEN) client.send(message, { binary: true });
+	});
+	gameSocket.on('error', error => {
+		console.error('[game relay] UDP socket error:', error.message);
+		if (client.readyState === WSLib.OPEN) client.close(1011, 'Game connection failed');
+		closeRelay();
+	});
+	gameSocket.bind(0);
+	client.on('message', message => {
+		if (typeof message === 'string') {
+			client.close(1003, 'Binary game packets required');
+			return;
+		}
+		const packet = Array.isArray(message)
+			? Buffer.concat(message)
+			: Buffer.isBuffer(message)
+				? message
+				: Buffer.from(message);
+		clientPacketCount++;
+		if (clientPacketCount === 1) {
+			console.info(`[game relay] first client packet for port ${target.serverPort}: ${packet.length} bytes`);
+		}
+		gameSocket.send(packet, target.serverPort, '127.0.0.1', error => {
+			if (error) {
+				console.error('[game relay] UDP send failed:', error.message);
+				if (client.readyState === WSLib.OPEN) client.close(1011, 'Game connection failed');
+				closeRelay();
+			}
+		});
+	});
+	client.once('close', code => {
+		console.info(`[game relay] WebSocket closed for port ${target.serverPort}: code=${code}, clientPackets=${clientPacketCount}, gamePackets=${gamePacketCount}`);
+		closeRelay();
+	});
+	client.once('error', error => {
+		console.error(`[game relay] WebSocket error for port ${target.serverPort}: ${error.message}`);
+		closeRelay();
+	});
+});
 
 const isAssetContentAvailable = async (assetId: string, assetTypeId: number): Promise<boolean> => {
 	const cacheKey = `${assetId}:${assetTypeId}`;
@@ -252,7 +419,7 @@ app.use((req, res, next) => {
 		console.log('[info] skip auth for thumbnailer');
 		return next();
 	}
-	if (req.headers['roblox-server-authorization'] !== conf.authorization) {
+	if (req.headers['roblox-server-authorization'] !== (conf.gameServerAuthorization || conf.authorization)) {
 		console.error('bad auth')
 		return res.status(500).send('Internal server error').end();
 	}
@@ -319,6 +486,9 @@ export default () => {
 	// Express
 	app.listen(conf.port, () => {
 		console.log(`[info] express listening on port`, conf.port)
+	});
+	gameRelayHttp.listen(conf.gameWebsocketPort || 3190, () => {
+		console.log('[info] game WebSocket relay listening on port', conf.gameWebsocketPort || 3190);
 	});
 	app.listen(80, () => {
 		console.log('[info] RCC content proxy listening on port 80');

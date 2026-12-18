@@ -98,6 +98,8 @@ Step 8. RCC/Rendering setup time: Go to services/RCCService, in a command prompt
     "baseUrl": "http://localhost:5000",
     "rccPort": 64989,
     "port": 3040,
+    "gameWebsocketPort": 3190,
+    "gameServerAuthorization": "game server auth here",
     "websiteBotAuth": "bot auth here",
     "thumbnailWebsocketPort": 3189,
     "dockerDisabled": true

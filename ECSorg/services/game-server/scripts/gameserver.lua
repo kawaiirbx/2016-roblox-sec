@@ -1,10 +1,11 @@
 print("[info] gameserver.txt start")
 local serverOk = false;
 local http = game:GetService("HttpService");
-http.HttpEnabled = false;
+http.HttpEnabled = true;
 
 -- begin dynamiclly edited
 local url = "WEBSITE_BASE_URL";
+local assetUrl = "RCC_CONTENT_BASE_URL";
 local port = 64989;
 local placeId = 5;
 local creatorType = Enum.CreatorType.User;
@@ -358,7 +359,7 @@ if placeId~=nil and url~=nil then
 	wait()
 
 	-- load the game
-	game:Load(url .. "/asset/?id=" .. placeId)
+	game:Load(assetUrl .. "/asset/?id=" .. placeId)
 end
 
 -- initCharPositionHack()
@@ -376,8 +377,6 @@ scriptContext.ScriptsDisabled = false
 
 
 -- StartGame --
-game:GetService("RunService"):Run()
-
 serverOk = true;
 coroutine.wrap(function()
 	pollToReportActivity()
@@ -389,5 +388,7 @@ delay(120, function()
 		shutdown();
 	end
 end)
+
+game:GetService("RunService"):Run()
 
 print("[info] gameserver.txt end");

@@ -48,7 +48,10 @@ public class ApplicationGuardMiddleware
         // other
         "/game/validate-machine",
         "/game/validateticket.ashx",
+        "/game/websocket-target",
         "/game/get-join-script-debug",
+        "/marketplace/productinfo",
+        "/api/marketplace/productinfo",
         "/api/moderation/filtertext"
         // for forums or they don't work properly
     };

@@ -7,11 +7,13 @@ node -e 'const fs = require("fs"); fs.writeFileSync("config.json", JSON.stringif
   rccPort: Number(process.env.RCC_PORT || 64989),
   port: Number(process.env.GAME_SERVER_PORT || 3040),
   thumbnailWebsocketPort: Number(process.env.THUMBNAIL_WEBSOCKET_PORT || 3189),
+  gameWebsocketPort: Number(process.env.GAME_WEBSOCKET_PORT || 3190),
   rcc: "/opt/rcc/",
   rccExecutable: "wine",
   content: "/opt/rcc/content/",
   dockerDisabled: true,
   websiteBotAuth: process.env.WEBSITE_BOT_AUTH,
+  gameServerAuthorization: process.env.GAME_SERVER_AUTHORIZATION,
 }, null, 2));'
 
 export DISPLAY=:99

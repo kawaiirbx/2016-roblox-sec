@@ -11,64 +11,13 @@ import conf from '../helpers/Config';
 import * as models from '../models';
 import sharp = require('sharp');
 import uuid = require('uuid');
-import http = require('http');
 let myIp = 'UNKNOWN';
 const dockerEnabled: boolean = !conf.dockerDisabled;
 console.log('[info] dockerEnabled:',dockerEnabled);
-const rccPort = conf.rccPort || 63914; // default: 64989
+const rccPort = conf.rccPort || 63914;
 
-const isPortAvailable = (port: number): Promise<boolean> => {
-	return new Promise((res, rej) => {
-		let didAnything = false;
-		let timer = setTimeout(() => {
-			if (didAnything) return;
-			
-			console.log('[info] isPortAvailable timeout for',port);
-			res(false);
-			try {
-				server.close();
-			}catch(e) {}
-			// @ts-ignore
-			timer = undefined;
-		}, 5 * 1000);
-		const server = http.createServer();
-		server.on('error', () => {
-			if (didAnything) return;
-			if (timer) {
-				clearTimeout(timer);
-			}
-			didAnything = true;
-			res(false);
-		});
-		server.on('listening', () => {
-			server.close();
-			if (didAnything) return;
-			console.log('[info] isPortAvailable',port);
-			if (timer) {
-				clearTimeout(timer);
-			}
-			didAnything = true;
-			sleep(1000).then(() => {
-				res(true);
-			})
-		})
-		server.listen(port);
-	});
-}
-
-const getFreeRccPort = async (): Promise<number> => {
-	const port = 64989;
-	const start = Date.now();
-	while (Date.now() - start < 60 * 1000) {
-		const available = await isPortAvailable(port);
-		console.log('[info] port available?', port, available);
-		if (available) {
-			return port;
-		}
-		await sleep(1000);
-	}
-	throw new Error(`RCC port ${port} did not become available within 60 seconds`);
-}
+const getFreeRccPort = (startPort = rccPort): Promise<number> =>
+	pf.getPortPromise({ port: startPort, stopPort: 65535 });
 
 import getScripts from '../scripts';
 const scripts = getScripts();
@@ -205,25 +154,10 @@ export default class CommandHandler extends StdExceptions {
 			return;
 		}
 		console.log('[info] looking for port...');
-		// res port timeout = 1m
-		let start = Date.now();
 		let portToRunOn = await getFreeRccPort();
-		let lastRecPort = portToRunOn;
 		while (this.reservedPorts.includes(portToRunOn)) {
-			console.log('[info] port is already in use',portToRunOn);
-			await sleep(1000);
-			portToRunOn = await getFreeRccPort();
-			let cur = Date.now();
-			// reset timer if getFreeRccPort returns a new port
-			if (lastRecPort !== portToRunOn) {
-				start = Date.now();
-				lastRecPort = portToRunOn;
-			}
-			let diff = cur - start;
-			if (diff > 60*1000) {
-				console.log('[info] port has been reserved for over 1m despite being available, will use it');
-				break
-			}
+			console.log('[info] RCC port is already reserved', portToRunOn);
+			portToRunOn = await getFreeRccPort(portToRunOn + 1);
 		}
 		this.reservedPorts.push(portToRunOn);
 		console.log('[info] found port for rcc!',portToRunOn);
@@ -536,8 +470,8 @@ export default class CommandHandler extends StdExceptions {
 	public createGameScript(placeId: number, gameId: string, port: number): string {
 		// todo: we still need to edit other vars in gameserver.lua
 		return scripts.gameServer
-			.replace(/local port = 123/g, `local port = ${port}`)
-			.replace(/local placeId = 123/g, `local placeId = ${placeId}`)
+			.replace(/^local port = \d+;$/m, `local port = ${port};`)
+			.replace(/^local placeId = \d+;$/m, `local placeId = ${placeId};`)
 	}
 
 	public async startGame(placeId: number, id: string, port: number) {
@@ -615,7 +549,7 @@ export default class CommandHandler extends StdExceptions {
 		try {
 			await axiosClient.post(conf.baseUrl + '/gs/delete', {
 				serverId: game.serverId,
-				authorization: conf.authorization,
+				authorization: conf.gameServerAuthorization || conf.authorization,
 			})
 		} catch (e) {
 			console.error('[error] could not close server (double)', e.message, e.response?.data);
@@ -655,7 +589,7 @@ export default class CommandHandler extends StdExceptions {
 		try {
 			const resp = await axiosClient.post<{ isAlive: boolean; updatedAt: string }>(conf.baseUrl + '/gs/activity', {
 				serverId: status.serverId,
-				authorization: conf.authorization,
+				authorization: conf.gameServerAuthorization || conf.authorization,
 			});
 			return resp.data.isAlive;
 		} catch (e) {

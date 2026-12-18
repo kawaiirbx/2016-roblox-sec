@@ -13,5 +13,5 @@ RUN npm run build
 
 COPY docker/entrypoint.sh /usr/local/bin/game-server-entrypoint
 RUN chmod +x /usr/local/bin/game-server-entrypoint
-EXPOSE 3040 3189
+EXPOSE 3040 3189 3190 53640 53641 53642 53643 53644 53645 53646 53647 53648 53649
 ENTRYPOINT ["/usr/local/bin/game-server-entrypoint"]

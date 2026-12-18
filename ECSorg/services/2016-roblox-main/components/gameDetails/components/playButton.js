@@ -29,7 +29,9 @@ const PlayButton = props => {
   const s = useStyles();
   const buttonStyles = useButtonStyles();
   const onClick = e => {
-    if (getFlag('launchUsingEsURI', false)) {
+    if (getFlag('launchUsingEsWeb', true)) {
+      window.location.href = '/RobloxApp/Play?placeId=' + props.placeId;
+    }else if (getFlag('launchUsingEsURI', false)) {
       e && e.preventDefault && e.preventDefault();
       if (!auth.isAuthenticated) {
         window.location.href = '/Login';
@@ -41,8 +43,6 @@ const PlayButton = props => {
         // todo: modal
         setError(e.message);
       });
-    }else if (getFlag('launchUsingEsWeb', false)) {
-      window.location.href = '/RobloxApp/Play?placeId=' + props.placeId;
     }else{
       // TODO: Roblox URI handling here (is this even possible?)
       alert('Support for joining Kawaii games in your browser is not implemented. You will have to download the Kawaii Launcher to play this game.');

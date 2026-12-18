@@ -22,13 +22,16 @@ const scripts: Record<string, string> = {
 }
 
 for (const s in scripts) {
+	const authorization = s === 'gameServer'
+		? conf.gameServerAuthorization || conf.authorization
+		: conf.authorization;
 	scripts[s] = scripts[s]
 		// keep RCC asset and API requests inside the configured website host
 		.replace(/WEBSITE_BASE_URL/g, conf.baseUrl)
 		// set base url
 		.replace(/local url = "base_url"/g, `local url = "${conf.baseUrl}"`)
 		// set access key
-		.replace(/_AUTHORIZATION_STRING_/g, conf.authorization.replace('"', '\\"'))
+		.replace(/_AUTHORIZATION_STRING_/g, authorization.replace('"', '\\"'))
 		.replace(/RCC_ASSET_URL/g, `${rccAssetUrl}?id=%d`)
 		.replace(/RCC_INSERT_ASSET_URL/g, `${rccAssetUrl}?id=%d`)
 		.replace(/RCC_ASSET_BASE_URL/g, `${rccAssetUrl}/`)

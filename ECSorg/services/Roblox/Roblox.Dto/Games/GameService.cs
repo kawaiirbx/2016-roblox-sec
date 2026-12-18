@@ -94,6 +94,7 @@ public class GameServerTicketJwt
     public string t { get; set; } = string.Empty;
     public long placeId { get; set; }
     public string domain { get; set; } = string.Empty;
+    public int serverPort { get; set; }
     public long iat { get; set; }
 }
 

@@ -92,13 +92,14 @@ public class GameServerService : ServiceBase
         return value;
     }
 
-    public string CreateGameServerTicket(long placeId, string domain)
+    public string CreateGameServerTicket(long placeId, string domain, int serverPort)
     {
         var ticket = new GameServerTicketJwt
         {
             t = ServerJoinTicketType,
             placeId = placeId,
             domain = domain,
+            serverPort = serverPort,
             iat = DateTimeOffset.Now.ToUnixTimeSeconds(),
         };
         return jwt.CreateJwt(ticket, jwtKey);
@@ -295,13 +296,13 @@ public class GameServerService : ServiceBase
         await PostToGameServer<GameServerEmptyResponse>(split[0], split[1], "shutdown", new List<dynamic> { serverId });
     }
 
-    public async Task<DateTime> GetLastServerPing(string serverId)
+    public async Task<DateTime?> GetLastServerPing(string serverId)
     {
-        var result = await db.QuerySingleOrDefaultAsync("SELECT updated_at FROM asset_server WHERE id = :id::uuid", new
+        var result = await db.QuerySingleOrDefaultAsync<DateTime?>("SELECT updated_at FROM asset_server WHERE id = :id::uuid", new
         {
             id = serverId,
         });
-        return (DateTime) result.updated_at;
+        return result;
     }
 
     public async Task SetServerPing(string serverId)
@@ -463,7 +464,7 @@ public class GameServerService : ServiceBase
                 return new()
                 {
                     status = JoinStatus.Joining,
-                    job = CreateGameServerTicket(placeId, joinUrl),
+                    job = CreateGameServerTicket(placeId, joinUrl, runningPlace.port),
                 };   
             }
         }
@@ -519,7 +520,7 @@ public class GameServerService : ServiceBase
             return new()
             {
                 status = JoinStatus.Joining,
-                job = CreateGameServerTicket(placeId, gamePort.ApplyIdToUrl(entry.domain)),
+                job = CreateGameServerTicket(placeId, gamePort.ApplyIdToUrl(entry.domain), gamePort.port),
             };
         }
         
@@ -539,7 +540,7 @@ public class GameServerService : ServiceBase
         
         if (true)
         {
-            var job = CreateGameServerTicket(placeId, "127.0.0.1:53640");
+            var job = CreateGameServerTicket(placeId, "127.0.0.1:53640", 53640);
             return new()
             {
                 status = JoinStatus.Joining,
@@ -569,7 +570,7 @@ public class GameServerService : ServiceBase
                     return new()
                     {
                         status = JoinStatus.Joining,
-                        job = CreateGameServerTicket(placeId, joinUrl),
+                        job = CreateGameServerTicket(placeId, joinUrl, runningPlace.port),
                     };
                 }
 
@@ -606,7 +607,7 @@ public class GameServerService : ServiceBase
                     return new()
                     {
                         status = JoinStatus.Joining,
-                        job = CreateGameServerTicket(placeId, gamePort.ApplyIdToUrl(entry.domain)),
+                        job = CreateGameServerTicket(placeId, gamePort.ApplyIdToUrl(entry.domain), gamePort.port),
                     };
 
                 }

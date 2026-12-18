@@ -4,6 +4,7 @@ using System.Net;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Web;
 using System.Xml.Linq;
 using Microsoft.AspNetCore.Http.Extensions;
@@ -738,12 +739,18 @@ namespace Roblox.Website.Controllers
 #endif
 
         [HttpGetBypass("game/join.ashx")]
-        public async Task<dynamic> JoinGame([Required, MVC.FromQuery] string ticket, [Required, MVC.FromQuery] string job)
+        public async Task<dynamic> JoinGame(
+            [Required, MVC.FromQuery] string ticket,
+            [Required, MVC.FromQuery] string job,
+            [MVC.FromQuery] bool webClient = false)
         {
             FeatureFlags.FeatureCheck(FeatureFlag.GamesEnabled, FeatureFlag.GameJoinEnabled);
             var clientIp = GetIP();
             var ticketData = services.gameServer.DecodeTicket(ticket, clientIp);
             var serverData = services.gameServer.DecodeGameServerTicket(job);
+            if (ticketData.placeId != serverData.placeId)
+                throw new BadRequestException();
+
             var userId = ticketData.userId;
             var userInfo = await services.users.GetUserById(userId);
             var accountAgeDays = DateTime.UtcNow.Subtract(userInfo.created).Days;
@@ -763,13 +770,22 @@ namespace Roblox.Website.Controllers
             var username = userData.username;
             var membership = await services.users.GetUserMembership(userId);
             var membershipType = membership?.membershipType ?? MembershipType.None;
+            var webSocketScheme = Request.IsHttps ||
+                                  string.Equals(Request.Headers["X-Forwarded-Proto"], "https",
+                                      StringComparison.OrdinalIgnoreCase)
+                ? "wss"
+                : "ws";
+            var webScheme = webSocketScheme == "wss" ? "https" : "http";
+            var webBaseUrl = $"{webScheme}://{Request.Host}";
+            var webSocketAddress = $"{webSocketScheme}://{Request.Host}/gameserver/{serverData.serverPort}" +
+                                   $"?ticket={HttpUtility.UrlEncode(ticket)}&job={HttpUtility.UrlEncode(job)}";
 
-            return new
+            var joinConfiguration = new
             {
                 ClientPort = 0,
-                MachineAddress = ip,
-                WebsocketAddress = serverAddress,
-                ServerPort = port,
+                MachineAddress = webClient ? webSocketAddress : ip,
+                WebsocketAddress = webClient ? webSocketAddress : serverAddress,
+                ServerPort = webClient ? (Request.Host.Port ?? (webSocketScheme == "wss" ? 443 : 80)) : port,
                 PingUrl = "",
                 PingInterval = 120,
                 UserName = username,
@@ -780,7 +796,7 @@ namespace Roblox.Website.Controllers
                 PlaceId = placeId,
                 MeasurementUrl = "",
                 WaitingForCharacterGuid = Guid.NewGuid().ToString(),
-                BaseUrl = Configuration.BaseUrl,
+                BaseUrl = webClient ? $"{webBaseUrl}/" : Configuration.BaseUrl,
                 ChatStyle = "ClassicAndBubble", // "Classic", "Bubble", or "ClassicAndBubble"
                 VendorId = 0,
                 ScreenShotInfo = "",
@@ -794,6 +810,9 @@ namespace Roblox.Website.Controllers
                 CookieStoreEnabled = true,
                 IsRobloxPlace = false, // todo?
                 UniverseId = universeId,
+                GameId = Guid.Empty.ToString(),
+                VirtualVersion = 0,
+                DisplayName = username,
                 GenerateTeleportJoin = false,
                 IsUnknownOrUnder13 = false,
                 Is18OrOver = statusIs18OrOver,
@@ -802,7 +821,49 @@ namespace Roblox.Website.Controllers
                 FollowUserId = 0,
                 BrowserTrackerId = 0,
                 UsePortraitMode = false,
-                CharacterAppearance = Configuration.BaseUrl + "/Asset/CharacterFetch.ashx?userId=" + userId,
+                CharacterAppearance = (webClient ? webBaseUrl : Configuration.BaseUrl) +
+                                      "/Asset/CharacterFetch.ashx?userId=" + userId,
+            };
+
+            if (!webClient)
+                return joinConfiguration;
+
+            var keyPath = Configuration.AyaJoinConfigurationSigningKeyPath;
+            if (string.IsNullOrWhiteSpace(keyPath))
+                throw new InvalidOperationException("Aya join configuration signing key path is not configured.");
+
+            var signedPayload = "\r\n" + JsonSerializer.Serialize(
+                joinConfiguration,
+                new JsonSerializerOptions
+                {
+                    PropertyNamingPolicy = null,
+                    Converters = { new JsonStringEnumConverter() },
+                });
+            using var rsa = RSA.Create();
+            rsa.ImportFromPem(System.IO.File.ReadAllText(keyPath));
+            var signature = Convert.ToBase64String(rsa.SignData(
+                Encoding.UTF8.GetBytes(signedPayload),
+                HashAlgorithmName.SHA1,
+                RSASignaturePadding.Pkcs1));
+            return Content($"--rbxsig%{signature}%{signedPayload}", "text/plain");
+        }
+
+        [HttpGetBypass("game/websocket-target")]
+        public dynamic GetWebSocketTarget([Required, MVC.FromQuery] string ticket, [Required, MVC.FromQuery] string job)
+        {
+            if (string.IsNullOrWhiteSpace(Configuration.BotAuthorization) ||
+                Request.Headers["bot-auth"].ToString() != Configuration.BotAuthorization)
+                throw new BadRequestException();
+
+            var ticketData = services.gameServer.DecodeTicket(ticket, null);
+            var serverData = services.gameServer.DecodeGameServerTicket(job);
+            if (ticketData.placeId != serverData.placeId ||
+                serverData.serverPort is < 53640 or > 53649)
+                throw new BadRequestException();
+
+            return new
+            {
+                serverPort = serverData.serverPort,
             };
         }
 
@@ -831,7 +892,7 @@ namespace Roblox.Website.Controllers
             var result = await services.gameServer.GetLastServerPing(request.serverId);
             return new
             {
-                isAlive = result >= DateTime.UtcNow.Subtract(TimeSpan.FromMinutes(1)),
+                isAlive = result.HasValue && result.Value >= DateTime.UtcNow.Subtract(TimeSpan.FromMinutes(1)),
                 updatedAt = result,
             };
         }
